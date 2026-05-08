@@ -9,99 +9,99 @@ import com.songshanhu.admin.common.core.domain.BaseEntity;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * 业务表 gen_table
+ * 涓氬姟琛?gen_table
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class GenTable extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 编号 */
+    /** 缂栧彿 */
     private Long tableId;
 
-    /** 表名称 */
+    /** 琛ㄥ悕绉?*/
     @NotBlank(message = "表名称不能为空")
     private String tableName;
 
-    /** 表描述 */
+    /** 琛ㄦ弿杩?*/
     @NotBlank(message = "表描述不能为空")
     private String tableComment;
 
-    /** 关联父表的表名 */
+    /** 鍏宠仈鐖惰〃鐨勮〃鍚?*/
     private String subTableName;
 
-    /** 本表关联父表的外键名 */
+    /** 鏈〃鍏宠仈鐖惰〃鐨勫閿悕 */
     private String subTableFkName;
 
-    /** 实体类名称(首字母大写) */
+    /** 瀹炰綋绫诲悕绉?棣栧瓧姣嶅ぇ鍐? */
     @NotBlank(message = "实体类名称不能为空")
     private String className;
 
-    /** 使用的模板（crud单表操作 tree树表操作 sub主子表操作） */
+    /** 浣跨敤鐨勬ā鏉匡紙crud鍗曡〃鎿嶄綔 tree鏍戣〃鎿嶄綔 sub涓诲瓙琛ㄦ搷浣滐級 */
     private String tplCategory;
 
-    /** 前端类型（element-ui模版 element-plus模版 element-plus-typescript模版） */
+    /** 鍓嶇绫诲瀷锛坋lement-ui妯＄増 element-plus妯＄増 element-plus-typescript妯＄増锛?*/
     private String tplWebType;
 
-    /** 生成包路径 */
+    /** 鐢熸垚鍖呰矾寰?*/
     @NotBlank(message = "生成包路径不能为空")
     private String packageName;
 
-    /** 生成模块名 */
+    /** 鐢熸垚妯″潡鍚?*/
     @NotBlank(message = "生成模块名不能为空")
     private String moduleName;
 
-    /** 生成业务名 */
+    /** 鐢熸垚涓氬姟鍚?*/
     @NotBlank(message = "生成业务名不能为空")
     private String businessName;
 
-    /** 生成功能名 */
+    /** 鐢熸垚鍔熻兘鍚?*/
     @NotBlank(message = "生成功能名不能为空")
     private String functionName;
 
-    /** 生成作者 */
+    /** 鐢熸垚浣滆€?*/
     @NotBlank(message = "作者不能为空")
     private String functionAuthor;
 
-    /** 表单布局（单列 双列 三列） */
+    /** 琛ㄥ崟甯冨眬锛堝崟鍒?鍙屽垪 涓夊垪锛?*/
     private Integer formColNum;
 
-    /** 生成代码方式（0zip压缩包 1自定义路径） */
+    /** 鐢熸垚浠ｇ爜鏂瑰紡锛?zip鍘嬬缉鍖?1鑷畾涔夎矾寰勶級 */
     private String genType;
 
-    /** 生成路径（不填默认项目路径） */
+    /** 鐢熸垚璺緞锛堜笉濉粯璁ら」鐩矾寰勶級 */
     private String genPath;
 
-    /** 主键信息 */
+    /** 涓婚敭淇℃伅 */
     private GenTableColumn pkColumn;
 
-    /** 子表信息 */
+    /** 瀛愯〃淇℃伅 */
     private GenTable subTable;
 
-    /** 表列信息 */
+    /** 琛ㄥ垪淇℃伅 */
     @Valid
     private List<GenTableColumn> columns;
 
-    /** 其它生成选项 */
+    /** 鍏跺畠鐢熸垚閫夐」 */
     private String options;
 
-    /** 树编码字段 */
+    /** 鏍戠紪鐮佸瓧娈?*/
     private String treeCode;
 
-    /** 树父编码字段 */
+    /** 鏍戠埗缂栫爜瀛楁 */
     private String treeParentCode;
 
-    /** 树名称字段 */
+    /** 鏍戝悕绉板瓧娈?*/
     private String treeName;
 
-    /** 上级菜单ID字段 */
+    /** 涓婄骇鑿滃崟ID瀛楁 */
     private Long parentMenuId;
 
-    /** 上级菜单名称字段 */
+    /** 涓婄骇鑿滃崟鍚嶇О瀛楁 */
     private String parentMenuName;
 
-    /** 是否生成详情页 */
+    /** 鏄惁鐢熸垚璇︽儏椤?*/
     private boolean isView;
 
     public Long getTableId()

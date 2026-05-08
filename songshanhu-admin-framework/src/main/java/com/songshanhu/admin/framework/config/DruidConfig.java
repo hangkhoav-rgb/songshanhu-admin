@@ -25,9 +25,9 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 
 /**
- * druid 配置多数据源
+ * druid 閰嶇疆澶氭暟鎹簮
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
 public class DruidConfig
@@ -60,11 +60,11 @@ public class DruidConfig
     }
     
     /**
-     * 设置数据源
+     * 璁剧疆鏁版嵁婧?
      * 
-     * @param targetDataSources 备选数据源集合
-     * @param sourceName 数据源名称
-     * @param beanName bean名称
+     * @param targetDataSources 澶囬€夋暟鎹簮闆嗗悎
+     * @param sourceName 鏁版嵁婧愬悕绉?
+     * @param beanName bean鍚嶇О
      */
     public void setDataSource(Map<Object, Object> targetDataSources, String sourceName, String beanName)
     {
@@ -79,20 +79,20 @@ public class DruidConfig
     }
 
     /**
-     * 去除监控页面底部的广告
+     * 鍘婚櫎鐩戞帶椤甸潰搴曢儴鐨勫箍鍛?
      */
     @SuppressWarnings({ "rawtypes", "unchecked" })
     @Bean
     @ConditionalOnProperty(name = "spring.datasource.druid.statViewServlet.enabled", havingValue = "true")
     public FilterRegistrationBean removeDruidFilterRegistrationBean(DruidStatProperties properties)
     {
-        // 获取web监控页面的参数
+        // 鑾峰彇web鐩戞帶椤甸潰鐨勫弬鏁?
         DruidStatProperties.StatViewServlet config = properties.getStatViewServlet();
-        // 提取common.js的配置路径
+        // 鎻愬彇common.js鐨勯厤缃矾寰?
         String pattern = config.getUrlPattern() != null ? config.getUrlPattern() : "/druid/*";
         String commonJsPattern = pattern.replaceAll("\\*", "js/common.js");
         final String filePath = "support/http/resources/js/common.js";
-        // 创建filter进行过滤
+        // 鍒涘缓filter杩涜杩囨护
         Filter filter = new Filter()
         {
             @Override
@@ -104,11 +104,11 @@ public class DruidConfig
                     throws IOException, ServletException
             {
                 chain.doFilter(request, response);
-                // 重置缓冲区，响应头不会被重置
+                // 閲嶇疆缂撳啿鍖猴紝鍝嶅簲澶翠笉浼氳閲嶇疆
                 response.resetBuffer();
-                // 获取common.js
+                // 鑾峰彇common.js
                 String text = Utils.readFromResource(filePath);
-                // 正则替换banner, 除去底部的广告信息
+                // 姝ｅ垯鏇挎崲banner, 闄ゅ幓搴曢儴鐨勫箍鍛婁俊鎭?
                 text = text.replaceAll("<a.*?banner\"></a><br/>", "");
                 text = text.replaceAll("powered.*?shrek.wang</a>", "");
                 response.getWriter().write(text);
@@ -124,3 +124,4 @@ public class DruidConfig
         return registrationBean;
     }
 }
+

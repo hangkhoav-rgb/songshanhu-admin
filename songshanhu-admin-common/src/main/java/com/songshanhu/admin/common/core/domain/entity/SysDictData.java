@@ -10,38 +10,38 @@ import com.songshanhu.admin.common.constant.UserConstants;
 import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
- * 字典数据表 sys_dict_data
+ * 瀛楀吀鏁版嵁琛?sys_dict_data
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysDictData extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 字典编码 */
-    @Excel(name = "字典编码", cellType = ColumnType.NUMERIC)
+    /** 瀛楀吀缂栫爜 */
+    @Excel(name = "瀛楀吀缂栫爜", cellType = ColumnType.NUMERIC)
     private Long dictCode;
 
-    /** 字典排序 */
-    @Excel(name = "字典排序", cellType = ColumnType.NUMERIC)
+    /** 瀛楀吀鎺掑簭 */
+    @Excel(name = "瀛楀吀鎺掑簭", cellType = ColumnType.NUMERIC)
     private Long dictSort;
 
-    /** 字典标签 */
-    @Excel(name = "字典标签")
+    /** 瀛楀吀鏍囩 */
+    @Excel(name = "瀛楀吀鏍囩")
     private String dictLabel;
 
     /** 字典键值 */
     @Excel(name = "字典键值")
     private String dictValue;
 
-    /** 字典类型 */
-    @Excel(name = "字典类型")
+    /** 瀛楀吀绫诲瀷 */
+    @Excel(name = "瀛楀吀绫诲瀷")
     private String dictType;
 
-    /** 样式属性（其他样式扩展） */
+    /** 鏍峰紡灞炴€э紙鍏朵粬鏍峰紡鎵╁睍锛?*/
     private String cssClass;
 
-    /** 表格字典样式 */
+    /** 琛ㄦ牸瀛楀吀鏍峰紡 */
     private String listClass;
 
     /** 是否默认（Y是 N否） */
@@ -174,3 +174,4 @@ public class SysDictData extends BaseEntity
             .toString();
     }
 }
+

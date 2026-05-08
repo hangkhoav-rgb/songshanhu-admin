@@ -16,16 +16,16 @@ import com.songshanhu.admin.quartz.domain.SysJobLog;
 import com.songshanhu.admin.quartz.service.ISysJobLogService;
 
 /**
- * 抽象quartz调用
+ * 鎶借薄quartz璋冪敤
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public abstract class AbstractQuartzJob implements Job
 {
     private static final Logger log = LoggerFactory.getLogger(AbstractQuartzJob.class);
 
     /**
-     * 线程本地变量
+     * 绾跨▼鏈湴鍙橀噺
      */
     private static ThreadLocal<Date> threadLocal = new ThreadLocal<>();
 
@@ -45,16 +45,16 @@ public abstract class AbstractQuartzJob implements Job
         }
         catch (Exception e)
         {
-            log.error("任务执行异常  - ：", e);
+            log.error("任务执行异常", e);
             after(context, sysJob, e);
         }
     }
 
     /**
-     * 执行前
+     * 鎵ц鍓?
      *
-     * @param context 工作执行上下文对象
-     * @param sysJob 系统计划任务
+     * @param context 宸ヤ綔鎵ц涓婁笅鏂囧璞?
+     * @param sysJob 绯荤粺璁″垝浠诲姟
      */
     protected void before(JobExecutionContext context, SysJob sysJob)
     {
@@ -62,10 +62,10 @@ public abstract class AbstractQuartzJob implements Job
     }
 
     /**
-     * 执行后
+     * 鎵ц鍚?
      *
-     * @param context 工作执行上下文对象
-     * @param sysJob 系统计划任务
+     * @param context 宸ヤ綔鎵ц涓婁笅鏂囧璞?
+     * @param sysJob 绯荤粺璁″垝浠诲姟
      */
     protected void after(JobExecutionContext context, SysJob sysJob, Exception e)
     {
@@ -91,16 +91,17 @@ public abstract class AbstractQuartzJob implements Job
             sysJobLog.setStatus(Constants.SUCCESS);
         }
 
-        // 写入数据库当中
+        // 鍐欏叆鏁版嵁搴撳綋涓?
         SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
     }
 
     /**
-     * 执行方法，由子类重载
+     * 鎵ц鏂规硶锛岀敱瀛愮被閲嶈浇
      *
-     * @param context 工作执行上下文对象
-     * @param sysJob 系统计划任务
-     * @throws Exception 执行过程中的异常
+     * @param context 宸ヤ綔鎵ц涓婁笅鏂囧璞?
+     * @param sysJob 绯荤粺璁″垝浠诲姟
+     * @throws Exception 鎵ц杩囩▼涓殑寮傚父
      */
     protected abstract void doExecute(JobExecutionContext context, SysJob sysJob) throws Exception;
 }
+

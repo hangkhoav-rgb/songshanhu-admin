@@ -8,9 +8,9 @@ import com.songshanhu.admin.common.core.domain.AjaxResult;
 import com.songshanhu.admin.framework.web.domain.Server;
 
 /**
- * 服务器监控
+ * 鏈嶅姟鍣ㄧ洃鎺?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @RestController
 @RequestMapping("/monitor/server")
@@ -25,3 +25,4 @@ public class ServerController
         return AjaxResult.success(server);
     }
 }
+

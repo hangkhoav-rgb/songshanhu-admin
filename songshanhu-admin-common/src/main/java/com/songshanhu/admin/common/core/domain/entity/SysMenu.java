@@ -10,63 +10,63 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
- * 菜单权限表 sys_menu
+ * 鑿滃崟鏉冮檺琛?sys_menu
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysMenu extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 菜单ID */
+    /** 鑿滃崟ID */
     private Long menuId;
 
-    /** 菜单名称 */
+    /** 鑿滃崟鍚嶇О */
     private String menuName;
 
-    /** 父菜单名称 */
+    /** 鐖惰彍鍗曞悕绉?*/
     private String parentName;
 
-    /** 父菜单ID */
+    /** 鐖惰彍鍗旾D */
     private Long parentId;
 
-    /** 显示顺序 */
+    /** 鏄剧ず椤哄簭 */
     private Integer orderNum;
 
-    /** 路由地址 */
+    /** 璺敱鍦板潃 */
     private String path;
 
-    /** 组件路径 */
+    /** 缁勪欢璺緞 */
     private String component;
 
-    /** 路由参数 */
+    /** 璺敱鍙傛暟 */
     private String query;
 
-    /** 路由名称，默认和路由地址相同的驼峰格式（注意：因为vue3版本的router会删除名称相同路由，为避免名字的冲突，特殊情况可以自定义） */
+    /** 璺敱鍚嶇О锛岄粯璁ゅ拰璺敱鍦板潃鐩稿悓鐨勯┘宄版牸寮忥紙娉ㄦ剰锛氬洜涓簐ue3鐗堟湰鐨剅outer浼氬垹闄ゅ悕绉扮浉鍚岃矾鐢憋紝涓洪伩鍏嶅悕瀛楃殑鍐茬獊锛岀壒娈婃儏鍐靛彲浠ヨ嚜瀹氫箟锛?*/
     private String routeName;
 
-    /** 是否为外链（0是 1否） */
+    /** 鏄惁涓哄閾撅紙0鏄?1鍚︼級 */
     private String isFrame;
 
-    /** 是否缓存（0缓存 1不缓存） */
+    /** 鏄惁缂撳瓨锛?缂撳瓨 1涓嶇紦瀛橈級 */
     private String isCache;
 
-    /** 类型（M目录 C菜单 F按钮） */
+    /** 绫诲瀷锛圡鐩綍 C鑿滃崟 F鎸夐挳锛?*/
     private String menuType;
 
-    /** 显示状态（0显示 1隐藏） */
+    /** 鏄剧ず鐘舵€侊紙0鏄剧ず 1闅愯棌锛?*/
     private String visible;
 
-    /** 菜单状态（0正常 1停用） */
+    /** 鑿滃崟鐘舵€侊紙0姝ｅ父 1鍋滅敤锛?*/
     private String status;
 
-    /** 权限字符串 */
+    /** 鏉冮檺瀛楃涓?*/
     private String perms;
 
-    /** 菜单图标 */
+    /** 鑿滃崟鍥炬爣 */
     private String icon;
 
-    /** 子菜单 */
+    /** 瀛愯彍鍗?*/
     private List<SysMenu> children = new ArrayList<SysMenu>();
 
     public Long getMenuId()
@@ -122,7 +122,7 @@ public class SysMenu extends BaseEntity
         this.orderNum = orderNum;
     }
 
-    @Size(min = 0, max = 200, message = "路由地址不能超过200个字符")
+    @Size(min = 0, max = 200, message = "路由地址长度不能超过200个字符")
     public String getPath()
     {
         return path;
@@ -133,7 +133,7 @@ public class SysMenu extends BaseEntity
         this.path = path;
     }
 
-    @Size(min = 0, max = 200, message = "组件路径不能超过255个字符")
+    @Size(min = 0, max = 200, message = "组件路径长度不能超过255个字符")
     public String getComponent()
     {
         return component;
@@ -272,3 +272,4 @@ public class SysMenu extends BaseEntity
             .toString();
     }
 }
+

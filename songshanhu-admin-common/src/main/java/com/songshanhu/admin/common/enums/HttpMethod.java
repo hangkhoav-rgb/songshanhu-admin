@@ -5,9 +5,9 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 请求方式
+ * 璇锋眰鏂瑰紡
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public enum HttpMethod
 {
@@ -34,3 +34,4 @@ public enum HttpMethod
         return (this == resolve(method));
     }
 }
+

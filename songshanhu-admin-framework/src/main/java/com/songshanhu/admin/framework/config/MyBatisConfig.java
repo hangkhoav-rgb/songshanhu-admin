@@ -25,9 +25,9 @@ import org.springframework.util.ClassUtils;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * Mybatis支持*匹配扫描包
+ * Mybatis鏀寔*鍖归厤鎵弿鍖?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
 public class MyBatisConfig
@@ -81,7 +81,7 @@ public class MyBatisConfig
             }
             else
             {
-                throw new RuntimeException("mybatis typeAliasesPackage 路径扫描错误,参数typeAliasesPackage:" + typeAliasesPackage + "未找到任何包");
+                throw new RuntimeException("mybatis typeAliasesPackage 璺緞鎵弿閿欒,鍙傛暟typeAliasesPackage:" + typeAliasesPackage + "鏈壘鍒颁换浣曞寘");
             }
         }
         catch (IOException e)

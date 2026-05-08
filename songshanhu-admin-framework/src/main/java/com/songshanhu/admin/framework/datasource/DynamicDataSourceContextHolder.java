@@ -4,22 +4,22 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 数据源切换处理
+ * 鏁版嵁婧愬垏鎹㈠鐞?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class DynamicDataSourceContextHolder
 {
     public static final Logger log = LoggerFactory.getLogger(DynamicDataSourceContextHolder.class);
 
     /**
-     * 使用ThreadLocal维护变量，ThreadLocal为每个使用该变量的线程提供独立的变量副本，
-     * 所以每一个线程都可以独立地改变自己的副本，而不会影响其它线程所对应的副本。
+     * 浣跨敤ThreadLocal缁存姢鍙橀噺锛孴hreadLocal涓烘瘡涓娇鐢ㄨ鍙橀噺鐨勭嚎绋嬫彁渚涚嫭绔嬬殑鍙橀噺鍓湰锛?
+     * 鎵€浠ユ瘡涓€涓嚎绋嬮兘鍙互鐙珛鍦版敼鍙樿嚜宸辩殑鍓湰锛岃€屼笉浼氬奖鍝嶅叾瀹冪嚎绋嬫墍瀵瑰簲鐨勫壇鏈€?
      */
     private static final ThreadLocal<String> CONTEXT_HOLDER = new ThreadLocal<>();
 
     /**
-     * 设置数据源的变量
+     * 璁剧疆鏁版嵁婧愮殑鍙橀噺
      */
     public static void setDataSourceType(String dsType)
     {
@@ -28,7 +28,7 @@ public class DynamicDataSourceContextHolder
     }
 
     /**
-     * 获得数据源的变量
+     * 鑾峰緱鏁版嵁婧愮殑鍙橀噺
      */
     public static String getDataSourceType()
     {
@@ -36,10 +36,11 @@ public class DynamicDataSourceContextHolder
     }
 
     /**
-     * 清空数据源变量
+     * 娓呯┖鏁版嵁婧愬彉閲?
      */
     public static void clearDataSourceType()
     {
         CONTEXT_HOLDER.remove();
     }
 }
+

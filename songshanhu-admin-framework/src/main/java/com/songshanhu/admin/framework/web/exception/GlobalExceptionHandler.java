@@ -20,9 +20,9 @@ import com.songshanhu.admin.common.utils.StringUtils;
 import com.songshanhu.admin.common.utils.html.EscapeUtil;
 
 /**
- * 全局异常处理器
+ * 鍏ㄥ眬寮傚父澶勭悊鍣?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler
@@ -30,30 +30,30 @@ public class GlobalExceptionHandler
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     /**
-     * 权限校验异常
+     * 鏉冮檺鏍￠獙寮傚父
      */
     @ExceptionHandler(AccessDeniedException.class)
     public AjaxResult handleAccessDeniedException(AccessDeniedException e, HttpServletRequest request)
     {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',权限校验失败'{}'", requestURI, e.getMessage());
+        log.error("璇锋眰鍦板潃'{}',鏉冮檺鏍￠獙澶辫触'{}'", requestURI, e.getMessage());
         return AjaxResult.error(HttpStatus.FORBIDDEN, "没有权限，请联系管理员授权");
     }
 
     /**
-     * 请求方式不支持
+     * 璇锋眰鏂瑰紡涓嶆敮鎸?
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public AjaxResult handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e,
             HttpServletRequest request)
     {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',不支持'{}'请求", requestURI, e.getMethod());
+        log.error("璇锋眰鍦板潃'{}',涓嶆敮鎸?{}'璇锋眰", requestURI, e.getMethod());
         return AjaxResult.error(e.getMessage());
     }
 
     /**
-     * 业务异常
+     * 涓氬姟寮傚父
      */
     @ExceptionHandler(ServiceException.class)
     public AjaxResult handleServiceException(ServiceException e, HttpServletRequest request)
@@ -64,18 +64,18 @@ public class GlobalExceptionHandler
     }
 
     /**
-     * 请求路径中缺少必需的路径变量
+     * 璇锋眰璺緞涓己灏戝繀闇€鐨勮矾寰勫彉閲?
      */
     @ExceptionHandler(MissingPathVariableException.class)
     public AjaxResult handleMissingPathVariableException(MissingPathVariableException e, HttpServletRequest request)
     {
         String requestURI = request.getRequestURI();
-        log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestURI, e);
-        return AjaxResult.error(String.format("请求路径中缺少必需的路径变量[%s]", e.getVariableName()));
+        log.error("璇锋眰璺緞涓己灏戝繀闇€鐨勮矾寰勫彉閲?{}',鍙戠敓绯荤粺寮傚父.", requestURI, e);
+        return AjaxResult.error(String.format("璇锋眰璺緞涓己灏戝繀闇€鐨勮矾寰勫彉閲廩%s]", e.getVariableName()));
     }
 
     /**
-     * 请求参数类型不匹配
+     * 璇锋眰鍙傛暟绫诲瀷涓嶅尮閰?
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public AjaxResult handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request)
@@ -86,34 +86,34 @@ public class GlobalExceptionHandler
         {
             value = EscapeUtil.clean(value);
         }
-        log.error("请求参数类型不匹配'{}',发生系统异常.", requestURI, e);
-        return AjaxResult.error(String.format("请求参数类型不匹配，参数[%s]要求类型为：'%s'，但输入值为：'%s'", e.getName(), e.getRequiredType().getName(), value));
+        log.error("璇锋眰鍙傛暟绫诲瀷涓嶅尮閰?{}',鍙戠敓绯荤粺寮傚父.", requestURI, e);
+        return AjaxResult.error(String.format("璇锋眰鍙傛暟绫诲瀷涓嶅尮閰嶏紝鍙傛暟[%s]瑕佹眰绫诲瀷涓猴細'%s'锛屼絾杈撳叆鍊间负锛?%s'", e.getName(), e.getRequiredType().getName(), value));
     }
 
     /**
-     * 拦截未知的运行时异常
+     * 鎷︽埅鏈煡鐨勮繍琛屾椂寮傚父
      */
     @ExceptionHandler(RuntimeException.class)
     public AjaxResult handleRuntimeException(RuntimeException e, HttpServletRequest request)
     {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发生未知异常.", requestURI, e);
+        log.error("璇锋眰鍦板潃'{}',鍙戠敓鏈煡寮傚父.", requestURI, e);
         return AjaxResult.error(e.getMessage());
     }
 
     /**
-     * 系统异常
+     * 绯荤粺寮傚父
      */
     @ExceptionHandler(Exception.class)
     public AjaxResult handleException(Exception e, HttpServletRequest request)
     {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发生系统异常.", requestURI, e);
+        log.error("璇锋眰鍦板潃'{}',鍙戠敓绯荤粺寮傚父.", requestURI, e);
         return AjaxResult.error(e.getMessage());
     }
 
     /**
-     * 自定义验证异常
+     * 鑷畾涔夐獙璇佸紓甯?
      */
     @ExceptionHandler(BindException.class)
     public AjaxResult handleBindException(BindException e)
@@ -124,7 +124,7 @@ public class GlobalExceptionHandler
     }
 
     /**
-     * 自定义验证异常
+     * 鑷畾涔夐獙璇佸紓甯?
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public Object handleMethodArgumentNotValidException(MethodArgumentNotValidException e)
@@ -135,11 +135,12 @@ public class GlobalExceptionHandler
     }
 
     /**
-     * 演示模式异常
+     * 婕旂ず妯″紡寮傚父
      */
     @ExceptionHandler(DemoModeException.class)
     public AjaxResult handleDemoModeException(DemoModeException e)
     {
-        return AjaxResult.error("演示模式，不允许操作");
+        return AjaxResult.error("婕旂ず妯″紡锛屼笉鍏佽鎿嶄綔");
     }
 }
+

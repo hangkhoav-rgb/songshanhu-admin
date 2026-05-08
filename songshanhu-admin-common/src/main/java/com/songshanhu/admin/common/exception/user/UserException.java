@@ -3,9 +3,9 @@ package com.songshanhu.admin.common.exception.user;
 import com.songshanhu.admin.common.exception.base.BaseException;
 
 /**
- * 用户信息异常类
+ * 鐢ㄦ埛淇℃伅寮傚父绫?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class UserException extends BaseException
 {
@@ -16,3 +16,4 @@ public class UserException extends BaseException
         super("user", code, args, null);
     }
 }
+

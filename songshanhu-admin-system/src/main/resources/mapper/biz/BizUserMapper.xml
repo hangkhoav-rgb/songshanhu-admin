@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songshanhu.admin.biz.user.mapper.BizUserMapper">
+
+    <resultMap type="com.songshanhu.admin.biz.user.domain.BizUser" id="BizUserResult">
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="nickname" column="nickname" />
+        <result property="avatar" column="avatar" />
+        <result property="gender" column="gender" />
+        <result property="bio" column="bio" />
+        <result property="email" column="email" />
+        <result property="role" column="role" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="banned" column="banned" />
+        <result property="banEndTime" column="ban_end_time" />
+        <result property="banReason" column="ban_reason" />
+    </resultMap>
+
+    <sql id="selectBizUserVo">
+        select u.id, u.username, u.nickname, u.avatar, u.gender, u.bio, u.email, u.role, u.create_time, u.update_time,
+               case when b.user_id is null then 0 else 1 end as banned,
+               b.ban_end_time,
+               b.reason as ban_reason
+        from `user` u
+        left join (
+            select t.user_id, t.ban_end_time, t.reason
+            from biz_user_punish_log t
+            join (
+                select user_id, max(id) as max_id
+                from biz_user_punish_log
+                group by user_id
+            ) m on t.user_id = m.user_id and t.id = m.max_id
+            where t.action = 'BAN' and (t.ban_end_time is null or t.ban_end_time &gt; now())
+        ) b on u.id = b.user_id
+    </sql>
+
+    <select id="selectBizUserList" parameterType="com.songshanhu.admin.biz.user.domain.BizUser" resultMap="BizUserResult">
+        <include refid="selectBizUserVo"/>
+        where 1 = 1
+        <if test="id != null and id != 0">
+            and u.id = #{id}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            and (
+                u.username like concat('%', #{keyword}, '%')
+                or u.nickname like concat('%', #{keyword}, '%')
+                or u.email like concat('%', #{keyword}, '%')
+                or cast(u.id as char) like concat('%', #{keyword}, '%')
+            )
+        </if>
+        <if test="banned != null">
+            and (case when b.user_id is null then 0 else 1 end) = #{banned}
+        </if>
+        order by u.create_time desc
+    </select>
+
+    <select id="selectBizUserById" parameterType="java.lang.Long" resultMap="BizUserResult">
+        <include refid="selectBizUserVo"/>
+        where u.id = #{id}
+        limit 1
+    </select>
+
+</mapper>
+

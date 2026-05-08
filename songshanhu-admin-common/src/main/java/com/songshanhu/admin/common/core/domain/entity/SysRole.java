@@ -11,57 +11,57 @@ import com.songshanhu.admin.common.annotation.Excel.ColumnType;
 import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
- * 角色表 sys_role
+ * 瑙掕壊琛?sys_role
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysRole extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 角色ID */
-    @Excel(name = "角色序号", cellType = ColumnType.NUMERIC)
+    /** 瑙掕壊ID */
+    @Excel(name = "瑙掕壊搴忓彿", cellType = ColumnType.NUMERIC)
     private Long roleId;
 
-    /** 角色名称 */
-    @Excel(name = "角色名称")
+    /** 瑙掕壊鍚嶇О */
+    @Excel(name = "瑙掕壊鍚嶇О")
     private String roleName;
 
-    /** 角色权限 */
-    @Excel(name = "角色权限")
+    /** 瑙掕壊鏉冮檺 */
+    @Excel(name = "瑙掕壊鏉冮檺")
     private String roleKey;
 
-    /** 角色排序 */
-    @Excel(name = "角色排序")
+    /** 瑙掕壊鎺掑簭 */
+    @Excel(name = "瑙掕壊鎺掑簭")
     private Integer roleSort;
 
-    /** 数据范围（1：所有数据权限；2：自定义数据权限；3：本部门数据权限；4：本部门及以下数据权限；5：仅本人数据权限） */
+    /** 数据范围（1所有数据权限；2自定义数据权限；3本部门数据权限；4本部门及以下数据权限；5仅本人数据权限） */
     @Excel(name = "数据范围", readConverterExp = "1=所有数据权限,2=自定义数据权限,3=本部门数据权限,4=本部门及以下数据权限,5=仅本人数据权限")
     private String dataScope;
 
-    /** 菜单树选择项是否关联显示（ 0：父子不互相关联显示 1：父子互相关联显示） */
+    /** 鑿滃崟鏍戦€夋嫨椤规槸鍚﹀叧鑱旀樉绀猴紙 0锛氱埗瀛愪笉浜掔浉鍏宠仈鏄剧ず 1锛氱埗瀛愪簰鐩稿叧鑱旀樉绀猴級 */
     private boolean menuCheckStrictly;
 
-    /** 部门树选择项是否关联显示（0：父子不互相关联显示 1：父子互相关联显示 ） */
+    /** 閮ㄩ棬鏍戦€夋嫨椤规槸鍚﹀叧鑱旀樉绀猴紙0锛氱埗瀛愪笉浜掔浉鍏宠仈鏄剧ず 1锛氱埗瀛愪簰鐩稿叧鑱旀樉绀?锛?*/
     private boolean deptCheckStrictly;
 
     /** 角色状态（0正常 1停用） */
     @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
     private String status;
 
-    /** 删除标志（0代表存在 2代表删除） */
+    /** 鍒犻櫎鏍囧織锛?浠ｈ〃瀛樺湪 2浠ｈ〃鍒犻櫎锛?*/
     private String delFlag;
 
-    /** 用户是否存在此角色标识 默认不存在 */
+    /** 鐢ㄦ埛鏄惁瀛樺湪姝よ鑹叉爣璇?榛樿涓嶅瓨鍦?*/
     private boolean flag = false;
 
-    /** 菜单组 */
+    /** 鑿滃崟缁?*/
     private Long[] menuIds;
 
-    /** 部门组（数据权限） */
+    /** 閮ㄩ棬缁勶紙鏁版嵁鏉冮檺锛?*/
     private Long[] deptIds;
 
-    /** 角色菜单权限 */
+    /** 瑙掕壊鑿滃崟鏉冮檺 */
     private Set<String> permissions;
 
     public SysRole()
@@ -239,3 +239,4 @@ public class SysRole extends BaseEntity
             .toString();
     }
 }
+

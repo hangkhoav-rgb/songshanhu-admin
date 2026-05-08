@@ -10,9 +10,9 @@ import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 import com.songshanhu.admin.common.constant.Constants;
 
 /**
- * 资源文件配置加载
+ * 璧勬簮鏂囦欢閰嶇疆鍔犺浇
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
 public class I18nConfig implements WebMvcConfigurer
@@ -21,7 +21,7 @@ public class I18nConfig implements WebMvcConfigurer
     public LocaleResolver localeResolver()
     {
         SessionLocaleResolver slr = new SessionLocaleResolver();
-        // 默认语言
+        // 榛樿璇█
         slr.setDefaultLocale(Constants.DEFAULT_LOCALE);
         return slr;
     }
@@ -30,7 +30,7 @@ public class I18nConfig implements WebMvcConfigurer
     public LocaleChangeInterceptor localeChangeInterceptor()
     {
         LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
-        // 参数名
+        // 鍙傛暟鍚?
         lci.setParamName("lang");
         return lci;
     }
@@ -41,3 +41,4 @@ public class I18nConfig implements WebMvcConfigurer
         registry.addInterceptor(localeChangeInterceptor());
     }
 }
+

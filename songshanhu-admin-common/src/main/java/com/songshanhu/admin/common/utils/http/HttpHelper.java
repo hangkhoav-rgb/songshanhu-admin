@@ -11,9 +11,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 通用http工具封装
+ * 閫氱敤http宸ュ叿灏佽
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class HttpHelper
 {
@@ -34,7 +34,7 @@ public class HttpHelper
         }
         catch (IOException e)
         {
-            LOGGER.warn("getBodyString出现问题！");
+            LOGGER.warn("getBodyString 出现问题", e);
         }
         finally
         {
@@ -53,3 +53,4 @@ public class HttpHelper
         return sb.toString();
     }
 }
+

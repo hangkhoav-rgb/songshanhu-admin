@@ -15,9 +15,9 @@ import com.songshanhu.admin.common.filter.XssFilter;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * Filter配置
+ * Filter閰嶇疆
  *
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
 public class FilterConfig
@@ -78,3 +78,4 @@ public class FilterConfig
     }
 
 }
+

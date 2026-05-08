@@ -11,7 +11,7 @@ import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.google.code.kaptcha.Producer;
-import com.songshanhu.admin.common.config.RuoYiConfig;
+import com.songshanhu.admin.common.config.SongshanhuAdminConfig;
 import com.songshanhu.admin.common.constant.CacheConstants;
 import com.songshanhu.admin.common.constant.Constants;
 import com.songshanhu.admin.common.core.domain.AjaxResult;
@@ -21,9 +21,9 @@ import com.songshanhu.admin.common.utils.uuid.IdUtils;
 import com.songshanhu.admin.system.service.ISysConfigService;
 
 /**
- * 验证码操作处理
+ * 楠岃瘉鐮佹搷浣滃鐞?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @RestController
 public class CaptchaController
@@ -40,7 +40,7 @@ public class CaptchaController
     @Autowired
     private ISysConfigService configService;
     /**
-     * 生成验证码
+     * 鐢熸垚楠岃瘉鐮?
      */
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException
@@ -53,15 +53,15 @@ public class CaptchaController
             return ajax;
         }
 
-        // 保存验证码信息
+        // 淇濆瓨楠岃瘉鐮佷俊鎭?
         String uuid = IdUtils.simpleUUID();
         String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + uuid;
 
         String capStr = null, code = null;
         BufferedImage image = null;
 
-        // 生成验证码
-        String captchaType = RuoYiConfig.getCaptchaType();
+        // 鐢熸垚楠岃瘉鐮?
+        String captchaType = SongshanhuAdminConfig.getCaptchaType();
         if ("math".equals(captchaType))
         {
             String capText = captchaProducerMath.createText();
@@ -76,7 +76,7 @@ public class CaptchaController
         }
 
         redisCache.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
-        // 转换流信息写出
+        // 杞崲娴佷俊鎭啓鍑?
         FastByteArrayOutputStream os = new FastByteArrayOutputStream();
         try
         {
@@ -92,3 +92,4 @@ public class CaptchaController
         return ajax;
     }
 }
+

@@ -5,22 +5,22 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
- * 公告已读记录表 sys_notice_read
+ * 鍏憡宸茶璁板綍琛?sys_notice_read
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysNoticeRead
 {
-    /** 主键 */
+    /** 涓婚敭 */
     private Long readId;
 
-    /** 公告ID */
+    /** 鍏憡ID */
     private Long noticeId;
 
-    /** 用户ID */
+    /** 鐢ㄦ埛ID */
     private Long userId;
 
-    /** 阅读时间 */
+    /** 闃呰鏃堕棿 */
     private Date readTime;
 
     public Long getReadId()
@@ -74,3 +74,4 @@ public class SysNoticeRead
             .toString();
     }
 }
+

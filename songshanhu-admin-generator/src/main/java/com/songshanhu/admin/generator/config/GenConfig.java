@@ -6,28 +6,28 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Component;
 
 /**
- * 读取代码生成相关配置
+ * 璇诲彇浠ｇ爜鐢熸垚鐩稿叧閰嶇疆
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Component
 @ConfigurationProperties(prefix = "gen")
 @PropertySource(value = { "classpath:generator.yml" })
 public class GenConfig
 {
-    /** 作者 */
+    /** 浣滆€?*/
     public static String author;
 
-    /** 生成包路径 */
+    /** 鐢熸垚鍖呰矾寰?*/
     public static String packageName;
 
-    /** 自动去除表前缀 */
+    /** 鑷姩鍘婚櫎琛ㄥ墠缂€ */
     public static boolean autoRemovePre;
 
-    /** 表前缀 */
+    /** 琛ㄥ墠缂€ */
     public static String tablePrefix;
 
-    /** 是否允许生成文件覆盖到本地（自定义路径） */
+    /** 鏄惁鍏佽鐢熸垚鏂囦欢瑕嗙洊鍒版湰鍦帮紙鑷畾涔夎矾寰勶級 */
     public static boolean allowOverwrite;
 
     public static String getAuthor()
@@ -85,3 +85,4 @@ public class GenConfig
         GenConfig.allowOverwrite = allowOverwrite;
     }
 }
+

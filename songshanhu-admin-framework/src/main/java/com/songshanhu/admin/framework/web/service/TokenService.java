@@ -25,24 +25,24 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * token验证处理
+ * token楠岃瘉澶勭悊
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Component
 public class TokenService
 {
     private static final Logger log = LoggerFactory.getLogger(TokenService.class);
 
-    // 令牌自定义标识
+    // 浠ょ墝鑷畾涔夋爣璇?
     @Value("${token.header}")
     private String header;
 
-    // 令牌秘钥
+    // 浠ょ墝绉橀挜
     @Value("${token.secret}")
     private String secret;
 
-    // 令牌有效期（默认30分钟）
+    // 浠ょ墝鏈夋晥鏈燂紙榛樿30鍒嗛挓锛?
     @Value("${token.expireTime}")
     private int expireTime;
 
@@ -56,20 +56,20 @@ public class TokenService
     private RedisCache redisCache;
 
     /**
-     * 获取用户身份信息
+     * 鑾峰彇鐢ㄦ埛韬唤淇℃伅
      * 
-     * @return 用户信息
+     * @return 鐢ㄦ埛淇℃伅
      */
     public LoginUser getLoginUser(HttpServletRequest request)
     {
-        // 获取请求携带的令牌
+        // 鑾峰彇璇锋眰鎼哄甫鐨勪护鐗?
         String token = getToken(request);
         if (StringUtils.isNotEmpty(token))
         {
             try
             {
                 Claims claims = parseToken(token);
-                // 解析对应的权限以及用户信息
+                // 瑙ｆ瀽瀵瑰簲鐨勬潈闄愪互鍙婄敤鎴蜂俊鎭?
                 String uuid = (String) claims.get(Constants.LOGIN_USER_KEY);
                 String userKey = getTokenKey(uuid);
                 LoginUser user = redisCache.getCacheObject(userKey);
@@ -77,14 +77,14 @@ public class TokenService
             }
             catch (Exception e)
             {
-                log.error("获取用户信息异常'{}'", e.getMessage());
+                log.error("鑾峰彇鐢ㄦ埛淇℃伅寮傚父'{}'", e.getMessage());
             }
         }
         return null;
     }
 
     /**
-     * 设置用户身份信息
+     * 璁剧疆鐢ㄦ埛韬唤淇℃伅
      */
     public void setLoginUser(LoginUser loginUser)
     {
@@ -95,7 +95,7 @@ public class TokenService
     }
 
     /**
-     * 删除用户身份信息
+     * 鍒犻櫎鐢ㄦ埛韬唤淇℃伅
      */
     public void delLoginUser(String token)
     {
@@ -107,10 +107,10 @@ public class TokenService
     }
 
     /**
-     * 创建令牌
+     * 鍒涘缓浠ょ墝
      * 
-     * @param loginUser 用户信息
-     * @return 令牌
+     * @param loginUser 鐢ㄦ埛淇℃伅
+     * @return 浠ょ墝
      */
     public String createToken(LoginUser loginUser)
     {
@@ -126,10 +126,10 @@ public class TokenService
     }
 
     /**
-     * 验证令牌有效期，相差不足20分钟，自动刷新缓存
+     * 楠岃瘉浠ょ墝鏈夋晥鏈燂紝鐩稿樊涓嶈冻20鍒嗛挓锛岃嚜鍔ㄥ埛鏂扮紦瀛?
      * 
-     * @param loginUser 登录信息
-     * @return 令牌
+     * @param loginUser 鐧诲綍淇℃伅
+     * @return 浠ょ墝
      */
     public void verifyToken(LoginUser loginUser)
     {
@@ -142,23 +142,23 @@ public class TokenService
     }
 
     /**
-     * 刷新令牌有效期
+     * 鍒锋柊浠ょ墝鏈夋晥鏈?
      * 
-     * @param loginUser 登录信息
+     * @param loginUser 鐧诲綍淇℃伅
      */
     public void refreshToken(LoginUser loginUser)
     {
         loginUser.setLoginTime(System.currentTimeMillis());
         loginUser.setExpireTime(loginUser.getLoginTime() + expireTime * MILLIS_MINUTE);
-        // 根据uuid将loginUser缓存
+        // 鏍规嵁uuid灏唋oginUser缂撳瓨
         String userKey = getTokenKey(loginUser.getToken());
         redisCache.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
     }
 
     /**
-     * 设置用户代理信息
+     * 璁剧疆鐢ㄦ埛浠ｇ悊淇℃伅
      * 
-     * @param loginUser 登录信息
+     * @param loginUser 鐧诲綍淇℃伅
      */
     public void setUserAgent(LoginUser loginUser)
     {
@@ -171,10 +171,10 @@ public class TokenService
     }
 
     /**
-     * 从数据声明生成令牌
+     * 浠庢暟鎹０鏄庣敓鎴愪护鐗?
      *
-     * @param claims 数据声明
-     * @return 令牌
+     * @param claims 鏁版嵁澹版槑
+     * @return 浠ょ墝
      */
     private String createToken(Map<String, Object> claims)
     {
@@ -185,10 +185,10 @@ public class TokenService
     }
 
     /**
-     * 从令牌中获取数据声明
+     * 浠庝护鐗屼腑鑾峰彇鏁版嵁澹版槑
      *
-     * @param token 令牌
-     * @return 数据声明
+     * @param token 浠ょ墝
+     * @return 鏁版嵁澹版槑
      */
     private Claims parseToken(String token)
     {
@@ -199,10 +199,10 @@ public class TokenService
     }
 
     /**
-     * 从令牌中获取用户名
+     * 浠庝护鐗屼腑鑾峰彇鐢ㄦ埛鍚?
      *
-     * @param token 令牌
-     * @return 用户名
+     * @param token 浠ょ墝
+     * @return 鐢ㄦ埛鍚?
      */
     public String getUsernameFromToken(String token)
     {
@@ -211,7 +211,7 @@ public class TokenService
     }
 
     /**
-     * 获取请求token
+     * 鑾峰彇璇锋眰token
      *
      * @param request
      * @return token
@@ -232,14 +232,14 @@ public class TokenService
     }
 
     /**
-     * 角色权限变更后，刷新所有持有该角色的在线用户权限
+     * 瑙掕壊鏉冮檺鍙樻洿鍚庯紝鍒锋柊鎵€鏈夋寔鏈夎瑙掕壊鐨勫湪绾跨敤鎴锋潈闄?
      *
-     * @param roleId            变更的角色ID
-     * @param permissionService 权限服务
+     * @param roleId            鍙樻洿鐨勮鑹睮D
+     * @param permissionService 鏉冮檺鏈嶅姟
      */
     public void refreshPermissionByRoleId(Long roleId, SysPermissionService permissionService)
     {
-        // 扫描所有在线 token
+        // 鎵弿鎵€鏈夊湪绾?token
         String pattern = CacheConstants.LOGIN_TOKEN_KEY + "*";
         Collection<String> keys = redisCache.keys(pattern);
         if (keys == null || keys.isEmpty())
@@ -251,20 +251,21 @@ public class TokenService
             LoginUser loginUser = redisCache.getCacheObject(key);
             if (loginUser == null || loginUser.getUser() == null || loginUser.getUser().isAdmin())
             {
-                // 管理员拥有所有权限，跳过
+                // 绠＄悊鍛樻嫢鏈夋墍鏈夋潈闄愶紝璺宠繃
                 continue;
             }
-            // 判断该用户是否拥有此角色
+            // 鍒ゆ柇璇ョ敤鎴锋槸鍚︽嫢鏈夋瑙掕壊
             boolean hasRole = loginUser.getUser().getRoles() != null
                     && loginUser.getUser().getRoles().stream().anyMatch(r -> roleId.equals(r.getRoleId()));
             if (!hasRole)
             {
                 continue;
             }
-            // 刷新权限缓存
+            // 鍒锋柊鏉冮檺缂撳瓨
             loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
             refreshToken(loginUser);
             log.info("角色[{}]权限变更，已刷新在线用户[{}]的权限缓存", roleId, loginUser.getUsername());
         }
     }
 }
+

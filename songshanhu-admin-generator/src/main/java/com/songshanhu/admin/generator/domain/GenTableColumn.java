@@ -5,67 +5,67 @@ import com.songshanhu.admin.common.core.domain.BaseEntity;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * 代码生成业务字段表 gen_table_column
+ * 浠ｇ爜鐢熸垚涓氬姟瀛楁琛?gen_table_column
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class GenTableColumn extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 编号 */
+    /** 缂栧彿 */
     private Long columnId;
 
-    /** 归属表编号 */
+    /** 褰掑睘琛ㄧ紪鍙?*/
     private Long tableId;
 
-    /** 列名称 */
+    /** 鍒楀悕绉?*/
     private String columnName;
 
-    /** 列描述 */
+    /** 鍒楁弿杩?*/
     private String columnComment;
 
-    /** 列类型 */
+    /** 鍒楃被鍨?*/
     private String columnType;
 
-    /** JAVA类型 */
+    /** JAVA绫诲瀷 */
     private String javaType;
 
-    /** JAVA字段名 */
+    /** JAVA瀛楁鍚?*/
     @NotBlank(message = "Java属性不能为空")
     private String javaField;
 
-    /** 是否主键（1是） */
+    /** 鏄惁涓婚敭锛?鏄級 */
     private String isPk;
 
-    /** 是否自增（1是） */
+    /** 鏄惁鑷锛?鏄級 */
     private String isIncrement;
 
-    /** 是否必填（1是） */
+    /** 鏄惁蹇呭～锛?鏄級 */
     private String isRequired;
 
-    /** 是否为插入字段（1是） */
+    /** 鏄惁涓烘彃鍏ュ瓧娈碉紙1鏄級 */
     private String isInsert;
 
-    /** 是否编辑字段（1是） */
+    /** 鏄惁缂栬緫瀛楁锛?鏄級 */
     private String isEdit;
 
-    /** 是否列表字段（1是） */
+    /** 鏄惁鍒楄〃瀛楁锛?鏄級 */
     private String isList;
 
-    /** 是否查询字段（1是） */
+    /** 鏄惁鏌ヨ瀛楁锛?鏄級 */
     private String isQuery;
 
-    /** 查询方式（EQ等于、NE不等于、GT大于、LT小于、LIKE模糊、BETWEEN范围） */
+    /** 鏌ヨ鏂瑰紡锛圗Q绛変簬銆丯E涓嶇瓑浜庛€丟T澶т簬銆丩T灏忎簬銆丩IKE妯＄硦銆丅ETWEEN鑼冨洿锛?*/
     private String queryType;
 
-    /** 显示类型（input文本框、textarea文本域、select下拉框、checkbox复选框、radio单选框、datetime日期控件、image图片上传控件、upload文件上传控件、editor富文本控件） */
+    /** 鏄剧ず绫诲瀷锛坕nput鏂囨湰妗嗐€乼extarea鏂囨湰鍩熴€乻elect涓嬫媺妗嗐€乧heckbox澶嶉€夋銆乺adio鍗曢€夋銆乨atetime鏃ユ湡鎺т欢銆乮mage鍥剧墖涓婁紶鎺т欢銆乽pload鏂囦欢涓婁紶鎺т欢銆乪ditor瀵屾枃鏈帶浠讹級 */
     private String htmlType;
 
-    /** 字典类型 */
+    /** 瀛楀吀绫诲瀷 */
     private String dictType;
 
-    /** 排序 */
+    /** 鎺掑簭 */
     private Integer sort;
 
     public void setColumnId(Long columnId)
@@ -344,7 +344,7 @@ public class GenTableColumn extends BaseEntity
 
     public static boolean isUsableColumn(String javaField)
     {
-        // isSuperColumn()中的名单用于避免生成多余Domain属性，若某些属性在生成页面时需要用到不能忽略，则放在此处白名单
+        // isSuperColumn()涓殑鍚嶅崟鐢ㄤ簬閬垮厤鐢熸垚澶氫綑Domain灞炴€э紝鑻ユ煇浜涘睘鎬у湪鐢熸垚椤甸潰鏃堕渶瑕佺敤鍒颁笉鑳藉拷鐣ワ紝鍒欐斁鍦ㄦ澶勭櫧鍚嶅崟
         return StringUtils.equalsAnyIgnoreCase(javaField, "parentId", "orderNum", "remark");
     }
 
@@ -371,3 +371,4 @@ public class GenTableColumn extends BaseEntity
         }
     }
 }
+

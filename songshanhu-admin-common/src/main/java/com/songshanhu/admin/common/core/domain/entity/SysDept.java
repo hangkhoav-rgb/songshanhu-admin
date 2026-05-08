@@ -11,48 +11,48 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
- * 部门表 sys_dept
+ * 閮ㄩ棬琛?sys_dept
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysDept extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 部门ID */
+    /** 閮ㄩ棬ID */
     private Long deptId;
 
-    /** 父部门ID */
+    /** 鐖堕儴闂↖D */
     private Long parentId;
 
-    /** 祖级列表 */
+    /** 绁栫骇鍒楄〃 */
     private String ancestors;
 
-    /** 部门名称 */
+    /** 閮ㄩ棬鍚嶇О */
     private String deptName;
 
-    /** 显示顺序 */
+    /** 鏄剧ず椤哄簭 */
     private Integer orderNum;
 
-    /** 负责人 */
+    /** 璐熻矗浜?*/
     private String leader;
 
-    /** 联系电话 */
+    /** 鑱旂郴鐢佃瘽 */
     private String phone;
 
-    /** 邮箱 */
+    /** 閭 */
     private String email;
 
-    /** 部门状态:0正常,1停用 */
+    /** 閮ㄩ棬鐘舵€?0姝ｅ父,1鍋滅敤 */
     private String status;
 
-    /** 删除标志（0代表存在 2代表删除） */
+    /** 鍒犻櫎鏍囧織锛?浠ｈ〃瀛樺湪 2浠ｈ〃鍒犻櫎锛?*/
     private String delFlag;
 
-    /** 父部门名称 */
+    /** 鐖堕儴闂ㄥ悕绉?*/
     private String parentName;
     
-    /** 子部门 */
+    /** 瀛愰儴闂?*/
     private List<SysDept> children = new ArrayList<SysDept>();
 
     public Long getDeptId()
@@ -97,7 +97,7 @@ public class SysDept extends BaseEntity
         this.deptName = deptName;
     }
 
-    @NotNull(message = "显示顺序不能为空")
+    @NotNull(message = "鏄剧ず椤哄簭涓嶈兘涓虹┖")
     public Integer getOrderNum()
     {
         return orderNum;
@@ -201,3 +201,4 @@ public class SysDept extends BaseEntity
             .toString();
     }
 }
+

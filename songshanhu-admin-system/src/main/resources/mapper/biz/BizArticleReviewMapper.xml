@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songshanhu.admin.biz.article.mapper.BizArticleReviewMapper">
+
+    <resultMap type="com.songshanhu.admin.biz.article.domain.BizArticleReview" id="BizArticleReviewResult">
+        <id property="id" column="id" />
+        <result property="articleId" column="article_id" />
+        <result property="reviewer" column="reviewer" />
+        <result property="result" column="result" />
+        <result property="reason" column="reason" />
+        <result property="hitLevel" column="hit_level" />
+        <result property="hitWords" column="hit_words" />
+        <result property="createTime" column="create_time" />
+        <result property="articleTitle" column="article_title" />
+        <result property="authorName" column="author_name" />
+        <result property="articleStatus" column="article_status" />
+    </resultMap>
+
+    <sql id="selectBizArticleReviewVo">
+        select r.id, r.article_id, r.reviewer, r.result, r.reason, r.hit_level, r.hit_words, r.create_time,
+               a.title as article_title, a.author_name, a.status as article_status
+        from biz_article_review r
+        left join article a on r.article_id = a.id
+    </sql>
+
+    <insert id="insertBizArticleReview" parameterType="com.songshanhu.admin.biz.article.domain.BizArticleReview" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_article_review (article_id, reviewer, result, reason, hit_level, hit_words, create_time)
+        values (#{articleId}, #{reviewer}, #{result}, #{reason}, #{hitLevel}, #{hitWords}, now())
+    </insert>
+
+    <select id="selectBizArticleReviewList" parameterType="com.songshanhu.admin.biz.article.domain.BizArticleReview" resultMap="BizArticleReviewResult">
+        <include refid="selectBizArticleReviewVo" />
+        where 1 = 1
+        <if test="articleId != null and articleId != 0">
+            and r.article_id = #{articleId}
+        </if>
+        <if test="result != null and result != ''">
+            and r.result = #{result}
+        </if>
+        <if test="articleTitle != null and articleTitle != ''">
+            and a.title like concat('%', #{articleTitle}, '%')
+        </if>
+        <if test="authorName != null and authorName != ''">
+            and a.author_name like concat('%', #{authorName}, '%')
+        </if>
+        order by r.create_time desc
+    </select>
+
+    <select id="selectPendingBizArticleReviewList" parameterType="com.songshanhu.admin.biz.article.domain.BizArticleReview" resultMap="BizArticleReviewResult">
+        <include refid="selectBizArticleReviewVo" />
+        join (
+            select article_id, max(id) as max_id
+            from biz_article_review
+            group by article_id
+        ) latest on latest.article_id = r.article_id and latest.max_id = r.id
+        where r.result = 'PENDING'
+        <if test="articleTitle != null and articleTitle != ''">
+            and a.title like concat('%', #{articleTitle}, '%')
+        </if>
+        <if test="authorName != null and authorName != ''">
+            and a.author_name like concat('%', #{authorName}, '%')
+        </if>
+        order by r.create_time desc
+    </select>
+
+</mapper>

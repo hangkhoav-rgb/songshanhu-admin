@@ -3,9 +3,9 @@ package com.songshanhu.admin.framework.security.context;
 import org.springframework.security.core.Authentication;
 
 /**
- * 身份验证信息
+ * 韬唤楠岃瘉淇℃伅
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class AuthenticationContextHolder
 {
@@ -26,3 +26,4 @@ public class AuthenticationContextHolder
         contextHolder.remove();
     }
 }
+

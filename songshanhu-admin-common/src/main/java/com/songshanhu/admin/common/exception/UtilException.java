@@ -1,9 +1,9 @@
 package com.songshanhu.admin.common.exception;
 
 /**
- * 工具类异常
+ * 宸ュ叿绫诲紓甯?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class UtilException extends RuntimeException
 {
@@ -24,3 +24,4 @@ public class UtilException extends RuntimeException
         super(message, throwable);
     }
 }
+

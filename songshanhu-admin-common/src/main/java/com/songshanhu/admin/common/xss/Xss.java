@@ -8,20 +8,19 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * 自定义xss校验注解
- * 
- * @author ruoyi
+ * 自定义 Xss 校验注解
+ *
+ * @author songshanhu
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(value = { ElementType.METHOD, ElementType.FIELD, ElementType.CONSTRUCTOR, ElementType.PARAMETER })
 @Constraint(validatedBy = { XssValidator.class })
 public @interface Xss
 {
-    String message()
-
-    default "不允许任何脚本运行";
+    String message() default "不允许包含脚本字符";
 
     Class<?>[] groups() default {};
 
     Class<? extends Payload>[] payload() default {};
 }
+

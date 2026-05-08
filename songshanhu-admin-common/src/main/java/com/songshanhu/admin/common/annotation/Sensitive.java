@@ -10,9 +10,9 @@ import com.songshanhu.admin.common.config.serializer.SensitiveJsonSerializer;
 import com.songshanhu.admin.common.enums.DesensitizedType;
 
 /**
- * 数据脱敏注解
+ * 鏁版嵁鑴辨晱娉ㄨВ
  *
- * @author ruoyi
+ * @author songshanhu
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.FIELD, ElementType.METHOD })
@@ -22,3 +22,4 @@ public @interface Sensitive
 {
     DesensitizedType desensitizedType();
 }
+

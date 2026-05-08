@@ -11,22 +11,22 @@ import com.songshanhu.admin.common.core.redis.RedisCache;
 import com.songshanhu.admin.common.utils.spring.SpringUtils;
 
 /**
- * 字典工具类
+ * 瀛楀吀宸ュ叿绫?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class DictUtils
 {
     /**
-     * 分隔符
+     * 鍒嗛殧绗?
      */
     public static final String SEPARATOR = ",";
 
     /**
-     * 设置字典缓存
+     * 璁剧疆瀛楀吀缂撳瓨
      * 
-     * @param key 参数键
-     * @param dictDatas 字典数据列表
+     * @param key 鍙傛暟閿?
+     * @param dictDatas 瀛楀吀鏁版嵁鍒楄〃
      */
     public static void setDictCache(String key, List<SysDictData> dictDatas)
     {
@@ -34,10 +34,10 @@ public class DictUtils
     }
 
     /**
-     * 获取字典缓存
+     * 鑾峰彇瀛楀吀缂撳瓨
      * 
-     * @param key 参数键
-     * @return dictDatas 字典数据列表
+     * @param key 鍙傛暟閿?
+     * @return dictDatas 瀛楀吀鏁版嵁鍒楄〃
      */
     public static List<SysDictData> getDictCache(String key)
     {
@@ -50,11 +50,11 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型和字典值获取字典标签
+     * 鏍规嵁瀛楀吀绫诲瀷鍜屽瓧鍏稿€艰幏鍙栧瓧鍏告爣绛?
      * 
-     * @param dictType 字典类型
-     * @param dictValue 字典值
-     * @return 字典标签
+     * @param dictType 瀛楀吀绫诲瀷
+     * @param dictValue 瀛楀吀鍊?
+     * @return 瀛楀吀鏍囩
      */
     public static String getDictLabel(String dictType, String dictValue)
     {
@@ -66,11 +66,11 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型和字典标签获取字典值
+     * 鏍规嵁瀛楀吀绫诲瀷鍜屽瓧鍏告爣绛捐幏鍙栧瓧鍏稿€?
      * 
-     * @param dictType 字典类型
-     * @param dictLabel 字典标签
-     * @return 字典值
+     * @param dictType 瀛楀吀绫诲瀷
+     * @param dictLabel 瀛楀吀鏍囩
+     * @return 瀛楀吀鍊?
      */
     public static String getDictValue(String dictType, String dictLabel)
     {
@@ -82,12 +82,12 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型和字典值获取字典标签
+     * 鏍规嵁瀛楀吀绫诲瀷鍜屽瓧鍏稿€艰幏鍙栧瓧鍏告爣绛?
      * 
-     * @param dictType 字典类型
-     * @param dictValue 字典值
-     * @param separator 分隔符
-     * @return 字典标签
+     * @param dictType 瀛楀吀绫诲瀷
+     * @param dictValue 瀛楀吀鍊?
+     * @param separator 鍒嗛殧绗?
+     * @return 瀛楀吀鏍囩
      */
     public static String getDictLabel(String dictType, String dictValue, String separator)
     {
@@ -113,12 +113,12 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型和字典标签获取字典值
+     * 鏍规嵁瀛楀吀绫诲瀷鍜屽瓧鍏告爣绛捐幏鍙栧瓧鍏稿€?
      * 
-     * @param dictType 字典类型
-     * @param dictLabel 字典标签
-     * @param separator 分隔符
-     * @return 字典值
+     * @param dictType 瀛楀吀绫诲瀷
+     * @param dictLabel 瀛楀吀鏍囩
+     * @param separator 鍒嗛殧绗?
+     * @return 瀛楀吀鍊?
      */
     public static String getDictValue(String dictType, String dictLabel, String separator)
     {
@@ -144,10 +144,10 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型获取字典所有值
+     * 鏍规嵁瀛楀吀绫诲瀷鑾峰彇瀛楀吀鎵€鏈夊€?
      *
-     * @param dictType 字典类型
-     * @return 字典值
+     * @param dictType 瀛楀吀绫诲瀷
+     * @return 瀛楀吀鍊?
      */
     public static String getDictValues(String dictType)
     {
@@ -165,10 +165,10 @@ public class DictUtils
     }
 
     /**
-     * 根据字典类型获取字典所有标签
+     * 鏍规嵁瀛楀吀绫诲瀷鑾峰彇瀛楀吀鎵€鏈夋爣绛?
      *
-     * @param dictType 字典类型
-     * @return 字典值
+     * @param dictType 瀛楀吀绫诲瀷
+     * @return 瀛楀吀鍊?
      */
     public static String getDictLabels(String dictType)
     {
@@ -186,9 +186,9 @@ public class DictUtils
     }
 
     /**
-     * 删除指定字典缓存
+     * 鍒犻櫎鎸囧畾瀛楀吀缂撳瓨
      * 
-     * @param key 字典键
+     * @param key 瀛楀吀閿?
      */
     public static void removeDictCache(String key)
     {
@@ -196,7 +196,7 @@ public class DictUtils
     }
 
     /**
-     * 清空字典缓存
+     * 娓呯┖瀛楀吀缂撳瓨
      */
     public static void clearDictCache()
     {
@@ -205,13 +205,14 @@ public class DictUtils
     }
 
     /**
-     * 设置cache key
+     * 璁剧疆cache key
      * 
-     * @param configKey 参数键
-     * @return 缓存键key
+     * @param configKey 鍙傛暟閿?
+     * @return 缂撳瓨閿甼ey
      */
     public static String getCacheKey(String configKey)
     {
         return CacheConstants.SYS_DICT_KEY + configKey;
     }
 }
+

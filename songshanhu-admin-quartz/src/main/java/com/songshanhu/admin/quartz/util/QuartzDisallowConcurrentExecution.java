@@ -5,9 +5,9 @@ import org.quartz.JobExecutionContext;
 import com.songshanhu.admin.quartz.domain.SysJob;
 
 /**
- * 定时任务处理（禁止并发执行）
+ * 瀹氭椂浠诲姟澶勭悊锛堢姝㈠苟鍙戞墽琛岋級
  * 
- * @author ruoyi
+ * @author songshanhu
  *
  */
 @DisallowConcurrentExecution
@@ -19,3 +19,4 @@ public class QuartzDisallowConcurrentExecution extends AbstractQuartzJob
         JobInvokeUtil.invokeMethod(sysJob);
     }
 }
+

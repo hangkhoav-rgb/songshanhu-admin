@@ -5,15 +5,16 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 /**
- * 程序注解配置
+ * 绋嬪簭娉ㄨВ閰嶇疆
  *
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
-// 表示通过aop框架暴露该代理对象,AopContext能够访问
+// 琛ㄧず閫氳繃aop妗嗘灦鏆撮湶璇ヤ唬鐞嗗璞?AopContext鑳藉璁块棶
 @EnableAspectJAutoProxy(exposeProxy = true)
-// 指定要扫描的Mapper类的包的路径
+// 鎸囧畾瑕佹壂鎻忕殑Mapper绫荤殑鍖呯殑璺緞
 @MapperScan("com.songshanhu.admin.**.mapper")
 public class ApplicationConfig
 {
 }
+

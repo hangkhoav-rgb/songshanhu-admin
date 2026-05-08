@@ -7,69 +7,70 @@ import com.songshanhu.admin.system.domain.SysNotice;
 import com.songshanhu.admin.system.domain.SysNoticeRead;
 
 /**
- * 公告已读记录 数据层
+ * 鍏憡宸茶璁板綍 鏁版嵁灞?
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public interface SysNoticeReadMapper
 {
     /**
-     * 新增已读记录（忽略重复）
+     * 鏂板宸茶璁板綍锛堝拷鐣ラ噸澶嶏級
      *
-     * @param noticeRead 已读记录
-     * @return 结果
+     * @param noticeRead 宸茶璁板綍
+     * @return 缁撴灉
      */
     public int insertNoticeRead(SysNoticeRead noticeRead);
 
     /**
-     * 查询某用户未读公告数量
+     * 鏌ヨ鏌愮敤鎴锋湭璇诲叕鍛婃暟閲?
      *
-     * @param userId 用户ID
-     * @return 未读数量
+     * @param userId 鐢ㄦ埛ID
+     * @return 鏈鏁伴噺
      */
     public int selectUnreadCount(@Param("userId") Long userId);
 
     /**
-     * 查询某用户是否已读某公告
+     * 鏌ヨ鏌愮敤鎴锋槸鍚﹀凡璇绘煇鍏憡
      *
-     * @param noticeId 公告ID
-     * @param userId   用户ID
-     * @return 已读记录数（0未读 1已读）
+     * @param noticeId 鍏憡ID
+     * @param userId   鐢ㄦ埛ID
+     * @return 宸茶璁板綍鏁帮紙0鏈 1宸茶锛?
      */
     public int selectIsRead(@Param("noticeId") Long noticeId, @Param("userId") Long userId);
 
     /**
-     * 批量标记已读
+     * 鎵归噺鏍囪宸茶
      *
-     * @param userId    用户ID
-     * @param noticeIds 公告ID数组
-     * @return 结果
+     * @param userId    鐢ㄦ埛ID
+     * @param noticeIds 鍏憡ID鏁扮粍
+     * @return 缁撴灉
      */
     public int insertNoticeReadBatch(@Param("userId") Long userId, @Param("noticeIds") Long[] noticeIds);
 
     /**
-     * 查询带已读状态的公告列表（SQL层限制条数，一次查询完成）
+     * 鏌ヨ甯﹀凡璇荤姸鎬佺殑鍏憡鍒楄〃锛圫QL灞傞檺鍒舵潯鏁帮紝涓€娆℃煡璇㈠畬鎴愶級
      *
-     * @param userId 用户ID
-     * @param limit  最多返回条数
-     * @return 带 isRead 标记的公告列表
+     * @param userId 鐢ㄦ埛ID
+     * @param limit  鏈€澶氳繑鍥炴潯鏁?
+     * @return 甯?isRead 鏍囪鐨勫叕鍛婂垪琛?
      */
     public List<SysNotice> selectNoticeListWithReadStatus(@Param("userId") Long userId, @Param("limit") int limit);
 
     /**
-     * 查询已阅读某公告的用户列表
+     * 鏌ヨ宸查槄璇绘煇鍏憡鐨勭敤鎴峰垪琛?
      *
-     * @param noticeId 公告ID
-     * @param searchValue 搜索值
-     * @return 已读用户列表
+     * @param noticeId 鍏憡ID
+     * @param searchValue 鎼滅储鍊?
+     * @return 宸茶鐢ㄦ埛鍒楄〃
      */
     public List<Map<String, Object>> selectReadUsersByNoticeId(@Param("noticeId") Long noticeId, @Param("searchValue") String searchValue);
 
     /**
-     * 公告删除时清理对应已读记录
+     * 鍏憡鍒犻櫎鏃舵竻鐞嗗搴斿凡璇昏褰?
      *
-     * @param noticeIds 公告ID数组
-     * @return 结果
+     * @param noticeIds 鍏憡ID鏁扮粍
+     * @return 缁撴灉
      */
     public int deleteByNoticeIds(@Param("noticeIds") Long[] noticeIds);
 }
+

@@ -5,9 +5,9 @@ import org.springframework.web.context.request.RequestContextHolder;
 import com.songshanhu.admin.common.core.text.Convert;
 
 /**
- * 权限信息
+ * 鏉冮檺淇℃伅
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class PermissionContextHolder
 {
@@ -25,3 +25,4 @@ public class PermissionContextHolder
                 RequestAttributes.SCOPE_REQUEST));
     }
 }
+

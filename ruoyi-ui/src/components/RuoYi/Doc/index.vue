@@ -6,10 +6,10 @@
 
 <script>
 export default {
-  name: 'RuoYiDoc',
+  name: 'SongshanhuDoc',
   data() {
     return {
-      url: 'http://doc.ruoyi.vip/ruoyi-vue'
+      url: 'https://github.com/hangkhoav-rgb/songshanhu-blog-platform/blob/main/docs/admin-manual.md'
     }
   },
   methods: {

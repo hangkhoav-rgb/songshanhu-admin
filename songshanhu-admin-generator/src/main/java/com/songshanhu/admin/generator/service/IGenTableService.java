@@ -5,127 +5,128 @@ import java.util.Map;
 import com.songshanhu.admin.generator.domain.GenTable;
 
 /**
- * 业务 服务层
+ * 涓氬姟 鏈嶅姟灞?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public interface IGenTableService
 {
     /**
-     * 查询业务列表
+     * 鏌ヨ涓氬姟鍒楄〃
      * 
-     * @param genTable 业务信息
-     * @return 业务集合
+     * @param genTable 涓氬姟淇℃伅
+     * @return 涓氬姟闆嗗悎
      */
     public List<GenTable> selectGenTableList(GenTable genTable);
 
     /**
-     * 查询据库列表
+     * 鏌ヨ鎹簱鍒楄〃
      * 
-     * @param genTable 业务信息
-     * @return 数据库表集合
+     * @param genTable 涓氬姟淇℃伅
+     * @return 鏁版嵁搴撹〃闆嗗悎
      */
     public List<GenTable> selectDbTableList(GenTable genTable);
 
     /**
-     * 查询据库列表
+     * 鏌ヨ鎹簱鍒楄〃
      * 
-     * @param tableNames 表名称组
-     * @return 数据库表集合
+     * @param tableNames 琛ㄥ悕绉扮粍
+     * @return 鏁版嵁搴撹〃闆嗗悎
      */
     public List<GenTable> selectDbTableListByNames(String[] tableNames);
 
     /**
-     * 查询所有表信息
+     * 鏌ヨ鎵€鏈夎〃淇℃伅
      * 
-     * @return 表信息集合
+     * @return 琛ㄤ俊鎭泦鍚?
      */
     public List<GenTable> selectGenTableAll();
 
     /**
-     * 查询业务信息
+     * 鏌ヨ涓氬姟淇℃伅
      * 
-     * @param id 业务ID
-     * @return 业务信息
+     * @param id 涓氬姟ID
+     * @return 涓氬姟淇℃伅
      */
     public GenTable selectGenTableById(Long id);
 
     /**
-     * 修改业务
+     * 淇敼涓氬姟
      * 
-     * @param genTable 业务信息
-     * @return 结果
+     * @param genTable 涓氬姟淇℃伅
+     * @return 缁撴灉
      */
     public void updateGenTable(GenTable genTable);
 
     /**
-     * 删除业务信息
+     * 鍒犻櫎涓氬姟淇℃伅
      * 
-     * @param tableIds 需要删除的表数据ID
-     * @return 结果
+     * @param tableIds 闇€瑕佸垹闄ょ殑琛ㄦ暟鎹甀D
+     * @return 缁撴灉
      */
     public void deleteGenTableByIds(Long[] tableIds);
 
     /**
-     * 创建表
+     * 鍒涘缓琛?
      *
-     * @param sql 创建表语句
-     * @return 结果
+     * @param sql 鍒涘缓琛ㄨ鍙?
+     * @return 缁撴灉
      */
     public boolean createTable(String sql);
 
     /**
-     * 导入表结构
+     * 瀵煎叆琛ㄧ粨鏋?
      *
-     * @param tableList 导入表列表
-     * @param tplWebType 前端类型
-     * @param operName 操作人员
+     * @param tableList 瀵煎叆琛ㄥ垪琛?
+     * @param tplWebType 鍓嶇绫诲瀷
+     * @param operName 鎿嶄綔浜哄憳
      */
     public void importGenTable(List<GenTable> tableList, String tplWebType, String operName);
 
     /**
-     * 预览代码
+     * 棰勮浠ｇ爜
      * 
-     * @param tableId 表编号
-     * @return 预览数据列表
+     * @param tableId 琛ㄧ紪鍙?
+     * @return 棰勮鏁版嵁鍒楄〃
      */
     public Map<String, String> previewCode(Long tableId);
 
     /**
-     * 生成代码（下载方式）
+     * 鐢熸垚浠ｇ爜锛堜笅杞芥柟寮忥級
      * 
-     * @param tableName 表名称
-     * @return 数据
+     * @param tableName 琛ㄥ悕绉?
+     * @return 鏁版嵁
      */
     public byte[] downloadCode(String tableName);
 
     /**
-     * 生成代码（自定义路径）
+     * 鐢熸垚浠ｇ爜锛堣嚜瀹氫箟璺緞锛?
      * 
-     * @param tableName 表名称
-     * @return 数据
+     * @param tableName 琛ㄥ悕绉?
+     * @return 鏁版嵁
      */
     public void generatorCode(String tableName);
 
     /**
-     * 同步数据库
+     * 鍚屾鏁版嵁搴?
      * 
-     * @param tableName 表名称
+     * @param tableName 琛ㄥ悕绉?
      */
     public void synchDb(String tableName);
 
     /**
-     * 批量生成代码（下载方式）
+     * 鎵归噺鐢熸垚浠ｇ爜锛堜笅杞芥柟寮忥級
      * 
-     * @param tableNames 表数组
-     * @return 数据
+     * @param tableNames 琛ㄦ暟缁?
+     * @return 鏁版嵁
      */
     public byte[] downloadCode(String[] tableNames);
 
     /**
-     * 修改保存参数校验
+     * 淇敼淇濆瓨鍙傛暟鏍￠獙
      * 
-     * @param genTable 业务信息
+     * @param genTable 涓氬姟淇℃伅
      */
     public void validateEdit(GenTable genTable);
 }
+

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songshanhu.admin.biz.user.mapper.BizUserPunishLogMapper">
+
+    <insert id="insertBizUserPunishLog" parameterType="com.songshanhu.admin.biz.user.domain.BizUserPunishLog" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_user_punish_log (user_id, action, reason, ban_end_time, create_by, create_time)
+        values (#{userId}, #{action}, #{reason}, #{banEndTime}, #{createBy}, now())
+    </insert>
+
+</mapper>
+

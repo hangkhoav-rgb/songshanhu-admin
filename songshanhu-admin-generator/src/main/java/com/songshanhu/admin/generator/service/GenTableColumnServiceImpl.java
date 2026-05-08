@@ -8,9 +8,9 @@ import com.songshanhu.admin.generator.domain.GenTableColumn;
 import com.songshanhu.admin.generator.mapper.GenTableColumnMapper;
 
 /**
- * 业务字段 服务层实现
+ * 涓氬姟瀛楁 鏈嶅姟灞傚疄鐜?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Service
 public class GenTableColumnServiceImpl implements IGenTableColumnService 
@@ -19,10 +19,10 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService
 	private GenTableColumnMapper genTableColumnMapper;
 
 	/**
-     * 查询业务字段列表
+     * 鏌ヨ涓氬姟瀛楁鍒楄〃
      * 
-     * @param tableId 业务字段编号
-     * @return 业务字段集合
+     * @param tableId 涓氬姟瀛楁缂栧彿
+     * @return 涓氬姟瀛楁闆嗗悎
      */
 	@Override
 	public List<GenTableColumn> selectGenTableColumnListByTableId(Long tableId)
@@ -31,10 +31,10 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService
 	}
 	
     /**
-     * 新增业务字段
+     * 鏂板涓氬姟瀛楁
      * 
-     * @param genTableColumn 业务字段信息
-     * @return 结果
+     * @param genTableColumn 涓氬姟瀛楁淇℃伅
+     * @return 缁撴灉
      */
 	@Override
 	public int insertGenTableColumn(GenTableColumn genTableColumn)
@@ -43,10 +43,10 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService
 	}
 	
 	/**
-     * 修改业务字段
+     * 淇敼涓氬姟瀛楁
      * 
-     * @param genTableColumn 业务字段信息
-     * @return 结果
+     * @param genTableColumn 涓氬姟瀛楁淇℃伅
+     * @return 缁撴灉
      */
 	@Override
 	public int updateGenTableColumn(GenTableColumn genTableColumn)
@@ -55,10 +55,10 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService
 	}
 
 	/**
-     * 删除业务字段对象
+     * 鍒犻櫎涓氬姟瀛楁瀵硅薄
      * 
-     * @param ids 需要删除的数据ID
-     * @return 结果
+     * @param ids 闇€瑕佸垹闄ょ殑鏁版嵁ID
+     * @return 缁撴灉
      */
 	@Override
 	public int deleteGenTableColumnByIds(String ids)
@@ -66,3 +66,4 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService
 		return genTableColumnMapper.deleteGenTableColumnByIds(Convert.toLongArray(ids));
 	}
 }
+

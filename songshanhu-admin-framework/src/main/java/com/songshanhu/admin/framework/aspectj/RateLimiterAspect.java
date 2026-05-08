@@ -20,9 +20,9 @@ import com.songshanhu.admin.common.utils.StringUtils;
 import com.songshanhu.admin.common.utils.ip.IpUtils;
 
 /**
- * 限流处理
+ * 闄愭祦澶勭悊
  *
- * @author ruoyi
+ * @author songshanhu
  */
 @Aspect
 @Component
@@ -61,7 +61,7 @@ public class RateLimiterAspect
             {
                 throw new ServiceException("访问过于频繁，请稍候再试");
             }
-            log.info("限制请求'{}',当前请求'{}',缓存key'{}'", count, number.intValue(), combineKey);
+            log.info("闄愬埗璇锋眰'{}',褰撳墠璇锋眰'{}',缂撳瓨key'{}'", count, number.intValue(), combineKey);
         }
         catch (ServiceException e)
         {
@@ -69,7 +69,7 @@ public class RateLimiterAspect
         }
         catch (Exception e)
         {
-            throw new RuntimeException("服务器限流异常，请稍候再试");
+            throw new RuntimeException("服务限流异常，请稍候再试");
         }
     }
 
@@ -87,3 +87,4 @@ public class RateLimiterAspect
         return stringBuffer.toString();
     }
 }
+

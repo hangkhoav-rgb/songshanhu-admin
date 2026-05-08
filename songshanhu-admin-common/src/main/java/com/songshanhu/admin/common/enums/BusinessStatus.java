@@ -1,20 +1,21 @@
 package com.songshanhu.admin.common.enums;
 
 /**
- * 操作状态
+ * 鎿嶄綔鐘舵€?
  * 
- * @author ruoyi
+ * @author songshanhu
  *
  */
 public enum BusinessStatus
 {
     /**
-     * 成功
+     * 鎴愬姛
      */
     SUCCESS,
 
     /**
-     * 失败
+     * 澶辫触
      */
     FAIL,
 }
+

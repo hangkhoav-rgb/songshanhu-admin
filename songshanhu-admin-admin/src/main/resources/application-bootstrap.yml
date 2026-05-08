@@ -1,0 +1,9 @@
+spring:
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations:
+        - file:../sql/ry_20260417.sql
+        - file:../sql/quartz.sql
+        - file:../sql/biz_content_governance.sql

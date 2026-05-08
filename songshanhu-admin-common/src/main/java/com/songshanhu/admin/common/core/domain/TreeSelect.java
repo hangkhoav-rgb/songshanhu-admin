@@ -10,24 +10,24 @@ import com.songshanhu.admin.common.core.domain.entity.SysMenu;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * Treeselect树结构实体类
+ * Treeselect鏍戠粨鏋勫疄浣撶被
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class TreeSelect implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
-    /** 节点ID */
+    /** 鑺傜偣ID */
     private Long id;
 
-    /** 节点名称 */
+    /** 鑺傜偣鍚嶇О */
     private String label;
 
-    /** 节点禁用 */
+    /** 鑺傜偣绂佺敤 */
     private boolean disabled = false;
 
-    /** 子节点 */
+    /** 瀛愯妭鐐?*/
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<TreeSelect> children;
 
@@ -91,3 +91,4 @@ public class TreeSelect implements Serializable
         this.children = children;
     }
 }
+

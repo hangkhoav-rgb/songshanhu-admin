@@ -5,58 +5,59 @@ import java.util.Map;
 import com.songshanhu.admin.system.domain.SysNotice;
 
 /**
- * 公告已读记录 服务层
+ * 鍏憡宸茶璁板綍 鏈嶅姟灞?
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public interface ISysNoticeReadService
 {
     /**
-     * 标记已读（幂等，重复调用不报错）
+     * 鏍囪宸茶锛堝箓绛夛紝閲嶅璋冪敤涓嶆姤閿欙級
      *
-     * @param noticeId 公告ID
-     * @param userId   用户ID
+     * @param noticeId 鍏憡ID
+     * @param userId   鐢ㄦ埛ID
      */
     public void markRead(Long noticeId, Long userId);
 
     /**
-     * 查询某用户未读公告数量
+     * 鏌ヨ鏌愮敤鎴锋湭璇诲叕鍛婃暟閲?
      *
-     * @param userId 用户ID
-     * @return 未读数量
+     * @param userId 鐢ㄦ埛ID
+     * @return 鏈鏁伴噺
      */
     public int selectUnreadCount(Long userId);
 
     /**
-     * 查询公告列表并标记当前用户已读状态（用于首页展示）
+     * 鏌ヨ鍏憡鍒楄〃骞舵爣璁板綋鍓嶇敤鎴峰凡璇荤姸鎬侊紙鐢ㄤ簬棣栭〉灞曠ず锛?
      *
-     * @param userId 用户ID
-     * @param limit  最多返回条数
-     * @return 带 isRead 标记的公告列表
+     * @param userId 鐢ㄦ埛ID
+     * @param limit  鏈€澶氳繑鍥炴潯鏁?
+     * @return 甯?isRead 鏍囪鐨勫叕鍛婂垪琛?
      */
     public List<SysNotice> selectNoticeListWithReadStatus(Long userId, int limit);
 
     /**
-     * 批量标记已读
+     * 鎵归噺鏍囪宸茶
      *
-     * @param userId    用户ID
-     * @param noticeIds 公告ID数组
+     * @param userId    鐢ㄦ埛ID
+     * @param noticeIds 鍏憡ID鏁扮粍
      */
     public void markReadBatch(Long userId, Long[] noticeIds);
 
     /**
-     * 查询已阅读某公告的用户列表
+     * 鏌ヨ宸查槄璇绘煇鍏憡鐨勭敤鎴峰垪琛?
      *
-     * @param noticeId  公告ID
-     * @param searchValue 搜索值
-     * @return 已读用户列表
+     * @param noticeId  鍏憡ID
+     * @param searchValue 鎼滅储鍊?
+     * @return 宸茶鐢ㄦ埛鍒楄〃
      */
     public List<Map<String, Object>> selectReadUsersByNoticeId(Long noticeId, String searchValue);
 
     /**
-     * 删除公告时清理对应已读记录
+     * 鍒犻櫎鍏憡鏃舵竻鐞嗗搴斿凡璇昏褰?
      *
-     * @param noticeIds 公告ID数组
+     * @param noticeIds 鍏憡ID鏁扮粍
      */
     public void deleteByNoticeIds(Long[] noticeIds);
 }
+

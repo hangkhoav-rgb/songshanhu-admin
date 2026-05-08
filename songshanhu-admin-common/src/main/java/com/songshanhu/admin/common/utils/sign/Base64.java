@@ -1,9 +1,9 @@
 package com.songshanhu.admin.common.utils.sign;
 
 /**
- * Base64工具类
+ * Base64宸ュ叿绫?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public final class Base64
 {
@@ -289,3 +289,4 @@ public final class Base64
         return newSize;
     }
 }
+

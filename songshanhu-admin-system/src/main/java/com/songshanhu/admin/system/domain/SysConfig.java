@@ -10,8 +10,8 @@ import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
  * 参数配置表 sys_config
- * 
- * @author ruoyi
+ *
+ * @author songshanhu
  */
 public class SysConfig extends BaseEntity
 {
@@ -48,7 +48,7 @@ public class SysConfig extends BaseEntity
     }
 
     @NotBlank(message = "参数名称不能为空")
-    @Size(min = 0, max = 100, message = "参数名称不能超过100个字符")
+    @Size(min = 0, max = 100, message = "参数名称长度不能超过100个字符")
     public String getConfigName()
     {
         return configName;
@@ -59,7 +59,7 @@ public class SysConfig extends BaseEntity
         this.configName = configName;
     }
 
-    @NotBlank(message = "参数键名长度不能为空")
+    @NotBlank(message = "参数键名不能为空")
     @Size(min = 0, max = 100, message = "参数键名长度不能超过100个字符")
     public String getConfigKey()
     {
@@ -109,3 +109,4 @@ public class SysConfig extends BaseEntity
             .toString();
     }
 }
+

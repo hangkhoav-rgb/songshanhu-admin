@@ -20,9 +20,9 @@ import com.songshanhu.admin.system.service.ISysConfigService;
 import com.songshanhu.admin.system.service.ISysUserService;
 
 /**
- * 注册校验方法
+ * 娉ㄥ唽鏍￠獙鏂规硶
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Component
 public class SysRegisterService
@@ -37,7 +37,7 @@ public class SysRegisterService
     private RedisCache redisCache;
 
     /**
-     * 注册
+     * 娉ㄥ唽
      */
     public String register(RegisterBody registerBody)
     {
@@ -45,7 +45,7 @@ public class SysRegisterService
         SysUser sysUser = new SysUser();
         sysUser.setUserName(username);
 
-        // 验证码开关
+        // 楠岃瘉鐮佸紑鍏?
         boolean captchaEnabled = configService.selectCaptchaEnabled();
         if (captchaEnabled)
         {
@@ -58,21 +58,21 @@ public class SysRegisterService
         }
         else if (StringUtils.isEmpty(password))
         {
-            msg = "用户密码不能为空";
+            msg = "鐢ㄦ埛瀵嗙爜涓嶈兘涓虹┖";
         }
         else if (username.length() < UserConstants.USERNAME_MIN_LENGTH
                 || username.length() > UserConstants.USERNAME_MAX_LENGTH)
         {
-            msg = "账户长度必须在2到20个字符之间";
+            msg = "账号长度必须在" + UserConstants.USERNAME_MIN_LENGTH + "到" + UserConstants.USERNAME_MAX_LENGTH + "个字符之间";
         }
         else if (password.length() < UserConstants.PASSWORD_MIN_LENGTH
                 || password.length() > UserConstants.PASSWORD_MAX_LENGTH)
         {
-            msg = "密码长度必须在5到20个字符之间";
+            msg = "密码长度必须在" + UserConstants.PASSWORD_MIN_LENGTH + "到" + UserConstants.PASSWORD_MAX_LENGTH + "个字符之间";
         }
         else if (!userService.checkUserNameUnique(sysUser))
         {
-            msg = "保存用户'" + username + "'失败，注册账号已存在";
+            msg = "淇濆瓨鐢ㄦ埛'" + username + "'澶辫触锛屾敞鍐岃处鍙峰凡瀛樺湪";
         }
         else
         {
@@ -82,7 +82,7 @@ public class SysRegisterService
             boolean regFlag = userService.registerUser(sysUser);
             if (!regFlag)
             {
-                msg = "注册失败,请联系系统管理人员";
+                msg = "注册失败，请联系系统管理员";
             }
             else
             {
@@ -93,12 +93,12 @@ public class SysRegisterService
     }
 
     /**
-     * 校验验证码
+     * 鏍￠獙楠岃瘉鐮?
      * 
-     * @param username 用户名
-     * @param code 验证码
-     * @param uuid 唯一标识
-     * @return 结果
+     * @param username 鐢ㄦ埛鍚?
+     * @param code 楠岃瘉鐮?
+     * @param uuid 鍞竴鏍囪瘑
+     * @return 缁撴灉
      */
     public void validateCaptcha(String username, String code, String uuid)
     {
@@ -115,3 +115,4 @@ public class SysRegisterService
         }
     }
 }
+

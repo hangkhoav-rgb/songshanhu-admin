@@ -4,88 +4,89 @@ import java.util.List;
 import com.songshanhu.admin.generator.domain.GenTable;
 
 /**
- * 业务 数据层
+ * 涓氬姟 鏁版嵁灞?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public interface GenTableMapper
 {
     /**
-     * 查询业务列表
+     * 鏌ヨ涓氬姟鍒楄〃
      * 
-     * @param genTable 业务信息
-     * @return 业务集合
+     * @param genTable 涓氬姟淇℃伅
+     * @return 涓氬姟闆嗗悎
      */
     public List<GenTable> selectGenTableList(GenTable genTable);
 
     /**
-     * 查询据库列表
+     * 鏌ヨ鎹簱鍒楄〃
      * 
-     * @param genTable 业务信息
-     * @return 数据库表集合
+     * @param genTable 涓氬姟淇℃伅
+     * @return 鏁版嵁搴撹〃闆嗗悎
      */
     public List<GenTable> selectDbTableList(GenTable genTable);
 
     /**
-     * 查询据库列表
+     * 鏌ヨ鎹簱鍒楄〃
      * 
-     * @param tableNames 表名称组
-     * @return 数据库表集合
+     * @param tableNames 琛ㄥ悕绉扮粍
+     * @return 鏁版嵁搴撹〃闆嗗悎
      */
     public List<GenTable> selectDbTableListByNames(String[] tableNames);
 
     /**
-     * 查询所有表信息
+     * 鏌ヨ鎵€鏈夎〃淇℃伅
      * 
-     * @return 表信息集合
+     * @return 琛ㄤ俊鎭泦鍚?
      */
     public List<GenTable> selectGenTableAll();
 
     /**
-     * 查询表ID业务信息
+     * 鏌ヨ琛↖D涓氬姟淇℃伅
      * 
-     * @param id 业务ID
-     * @return 业务信息
+     * @param id 涓氬姟ID
+     * @return 涓氬姟淇℃伅
      */
     public GenTable selectGenTableById(Long id);
 
     /**
-     * 查询表名称业务信息
+     * 鏌ヨ琛ㄥ悕绉颁笟鍔′俊鎭?
      * 
-     * @param tableName 表名称
-     * @return 业务信息
+     * @param tableName 琛ㄥ悕绉?
+     * @return 涓氬姟淇℃伅
      */
     public GenTable selectGenTableByName(String tableName);
 
     /**
-     * 新增业务
+     * 鏂板涓氬姟
      * 
-     * @param genTable 业务信息
-     * @return 结果
+     * @param genTable 涓氬姟淇℃伅
+     * @return 缁撴灉
      */
     public int insertGenTable(GenTable genTable);
 
     /**
-     * 修改业务
+     * 淇敼涓氬姟
      * 
-     * @param genTable 业务信息
-     * @return 结果
+     * @param genTable 涓氬姟淇℃伅
+     * @return 缁撴灉
      */
     public int updateGenTable(GenTable genTable);
 
     /**
-     * 批量删除业务
+     * 鎵归噺鍒犻櫎涓氬姟
      * 
-     * @param ids 需要删除的数据ID
-     * @return 结果
+     * @param ids 闇€瑕佸垹闄ょ殑鏁版嵁ID
+     * @return 缁撴灉
      */
     public int deleteGenTableByIds(Long[] ids);
 
     /**
-     * 创建表
+     * 鍒涘缓琛?
      *
-     * @param sql 表结构
-     * @return 结果
+     * @param sql 琛ㄧ粨鏋?
+     * @return 缁撴灉
      */
     public int createTable(String sql);
 }
+

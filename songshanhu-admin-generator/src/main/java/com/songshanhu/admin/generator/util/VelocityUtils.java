@@ -14,31 +14,31 @@ import com.songshanhu.admin.generator.domain.GenTable;
 import com.songshanhu.admin.generator.domain.GenTableColumn;
 
 /**
- * 模板处理工具类
+ * 妯℃澘澶勭悊宸ュ叿绫?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class VelocityUtils
 {
-    /** 项目空间路径 */
+    /** 椤圭洰绌洪棿璺緞 */
     private static final String PROJECT_PATH = "main/java";
 
-    /** mybatis空间路径 */
+    /** mybatis绌洪棿璺緞 */
     private static final String MYBATIS_PATH = "main/resources/mapper";
 
-    /** 默认上级菜单，系统工具 */
+    /** 榛樿涓婄骇鑿滃崟锛岀郴缁熷伐鍏?*/
     private static final String DEFAULT_PARENT_MENU_ID = "3";
 
-    /** Vue3 Element Plus 模版 */
+    /** Vue3 Element Plus 妯＄増 */
     private static final String ELEMENT_PLUS = "element-plus";
 
-    /** Vue3 Element Plus TypeScript 模版 */
+    /** Vue3 Element Plus TypeScript 妯＄増 */
     private static final String ELEMENT_PLUS_TYPESSRIPT = "element-plus-typescript";
 
     /**
-     * 设置模板变量信息
+     * 璁剧疆妯℃澘鍙橀噺淇℃伅
      *
-     * @return 模板列表
+     * @return 妯℃澘鍒楄〃
      */
     public static VelocityContext prepareContext(GenTable genTable)
     {
@@ -137,10 +137,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取模板信息
-     * @param tplCategory 生成的模板
-     * @param tplWebType 前端类型
-     * @return 模板列表
+     * 鑾峰彇妯℃澘淇℃伅
+     * @param tplCategory 鐢熸垚鐨勬ā鏉?
+     * @param tplWebType 鍓嶇绫诲瀷
+     * @return 妯℃澘鍒楄〃
      */
     public static List<String> getTemplateList(GenTable table)
     {
@@ -194,19 +194,19 @@ public class VelocityUtils
     }
 
     /**
-     * 获取文件名
+     * 鑾峰彇鏂囦欢鍚?
      */
     public static String getFileName(String template, GenTable genTable)
     {
-        // 文件名称
+        // 鏂囦欢鍚嶇О
         String fileName = "";
-        // 包路径
+        // 鍖呰矾寰?
         String packageName = genTable.getPackageName();
-        // 模块名
+        // 妯″潡鍚?
         String moduleName = genTable.getModuleName();
-        // 大写类名
+        // 澶у啓绫诲悕
         String className = genTable.getClassName();
-        // 业务名称
+        // 涓氬姟鍚嶇О
         String businessName = genTable.getBusinessName();
 
         String javaPath = PROJECT_PATH + "/" + StringUtils.replace(packageName, ".", "/");
@@ -277,10 +277,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取包前缀
+     * 鑾峰彇鍖呭墠缂€
      *
-     * @param packageName 包名称
-     * @return 包前缀名称
+     * @param packageName 鍖呭悕绉?
+     * @return 鍖呭墠缂€鍚嶇О
      */
     public static String getPackagePrefix(String packageName)
     {
@@ -289,10 +289,10 @@ public class VelocityUtils
     }
 
     /**
-     * 根据列类型获取导入包
+     * 鏍规嵁鍒楃被鍨嬭幏鍙栧鍏ュ寘
      * 
-     * @param genTable 业务表对象
-     * @return 返回需要导入的包列表
+     * @param genTable 涓氬姟琛ㄥ璞?
+     * @return 杩斿洖闇€瑕佸鍏ョ殑鍖呭垪琛?
      */
     public static HashSet<String> getImportList(GenTable genTable)
     {
@@ -319,10 +319,10 @@ public class VelocityUtils
     }
 
     /**
-     * 根据列类型获取字典组
+     * 鏍规嵁鍒楃被鍨嬭幏鍙栧瓧鍏哥粍
      * 
-     * @param genTable 业务表对象
-     * @return 返回字典组
+     * @param genTable 涓氬姟琛ㄥ璞?
+     * @return 杩斿洖瀛楀吀缁?
      */
     public static String getDicts(GenTable genTable)
     {
@@ -338,10 +338,10 @@ public class VelocityUtils
     }
 
     /**
-     * 添加字典列表
+     * 娣诲姞瀛楀吀鍒楄〃
      * 
-     * @param dicts 字典列表
-     * @param columns 列集合
+     * @param dicts 瀛楀吀鍒楄〃
+     * @param columns 鍒楅泦鍚?
      */
     public static void addDicts(Set<String> dicts, List<GenTableColumn> columns)
     {
@@ -357,11 +357,11 @@ public class VelocityUtils
     }
 
     /**
-     * 获取权限前缀
+     * 鑾峰彇鏉冮檺鍓嶇紑
      *
-     * @param moduleName 模块名称
-     * @param businessName 业务名称
-     * @return 返回权限前缀
+     * @param moduleName 妯″潡鍚嶇О
+     * @param businessName 涓氬姟鍚嶇О
+     * @return 杩斿洖鏉冮檺鍓嶇紑
      */
     public static String getPermissionPrefix(String moduleName, String businessName)
     {
@@ -369,10 +369,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取上级菜单ID字段
+     * 鑾峰彇涓婄骇鑿滃崟ID瀛楁
      *
-     * @param paramsObj 生成其他选项
-     * @return 上级菜单ID字段
+     * @param paramsObj 鐢熸垚鍏朵粬閫夐」
+     * @return 涓婄骇鑿滃崟ID瀛楁
      */
     public static String getParentMenuId(JSONObject paramsObj)
     {
@@ -385,10 +385,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取树编码
+     * 鑾峰彇鏍戠紪鐮?
      *
-     * @param paramsObj 生成其他选项
-     * @return 树编码
+     * @param paramsObj 鐢熸垚鍏朵粬閫夐」
+     * @return 鏍戠紪鐮?
      */
     public static String getTreecode(JSONObject paramsObj)
     {
@@ -400,10 +400,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取树父编码
+     * 鑾峰彇鏍戠埗缂栫爜
      *
-     * @param paramsObj 生成其他选项
-     * @return 树父编码
+     * @param paramsObj 鐢熸垚鍏朵粬閫夐」
+     * @return 鏍戠埗缂栫爜
      */
     public static String getTreeParentCode(JSONObject paramsObj)
     {
@@ -415,10 +415,10 @@ public class VelocityUtils
     }
 
     /**
-     * 扩展功能/生成详情页
+     * 鎵╁睍鍔熻兘/鐢熸垚璇︽儏椤?
      * 
-     * @param paramsObj 生成其他选项
-     * @return 是否生成详细页
+     * @param paramsObj 鐢熸垚鍏朵粬閫夐」
+     * @return 鏄惁鐢熸垚璇︾粏椤?
      */
     public static boolean genView(JSONObject paramsObj)
     {
@@ -430,10 +430,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取树名称
+     * 鑾峰彇鏍戝悕绉?
      *
-     * @param paramsObj 生成其他选项
-     * @return 树名称
+     * @param paramsObj 鐢熸垚鍏朵粬閫夐」
+     * @return 鏍戝悕绉?
      */
     public static String getTreeName(JSONObject paramsObj)
     {
@@ -445,10 +445,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取需要在哪一列上面显示展开按钮
+     * 鑾峰彇闇€瑕佸湪鍝竴鍒椾笂闈㈡樉绀哄睍寮€鎸夐挳
      *
-     * @param genTable 业务表对象
-     * @return 展开按钮列序号
+     * @param genTable 涓氬姟琛ㄥ璞?
+     * @return 灞曞紑鎸夐挳鍒楀簭鍙?
      */
     public static int getExpandColumn(GenTable genTable)
     {
@@ -472,10 +472,10 @@ public class VelocityUtils
     }
 
     /**
-     * 获取表单 el-col span
+     * 鑾峰彇琛ㄥ崟 el-col span
      * 
-     * @param formColNum 表单布局方式（1单列 2双列 3三列）
-     * @return span 数值字符串
+     * @param formColNum 琛ㄥ崟甯冨眬鏂瑰紡锛?鍗曞垪 2鍙屽垪 3涓夊垪锛?
+     * @return span 鏁板€煎瓧绗︿覆
      */
     public static String getColSpan(int formColNum)
     {
@@ -490,3 +490,4 @@ public class VelocityUtils
         return "24";
     }
 }
+

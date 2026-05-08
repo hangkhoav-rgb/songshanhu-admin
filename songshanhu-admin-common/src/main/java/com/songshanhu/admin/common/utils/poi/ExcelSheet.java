@@ -4,30 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 多 Sheet 导出时的数据信息
+ * 澶?Sheet 瀵煎嚭鏃剁殑鏁版嵁淇℃伅
  *
- * 使用示例：
+ * 浣跨敤绀轰緥锛?
  * <pre>
  *   List<ExcelSheet<?>> sheets = new ArrayList<>();
- *   sheets.add(new ExcelSheet<>("参数数据", configList, Config.class, "参数信息"));
- *   sheets.add(new ExcelSheet<>("岗位数据", postList, Post.class, "岗位信息"));
+ *   sheets.add(new ExcelSheet<>("鍙傛暟鏁版嵁", configList, Config.class, "鍙傛暟淇℃伅"));
+ *   sheets.add(new ExcelSheet<>("宀椾綅鏁版嵁", postList, Post.class, "宀椾綅淇℃伅"));
  *   return ExcelUtil.exportMultiSheet(sheets);
  * </pre>
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class ExcelSheet<T>
 {
-    /** Sheet 名称 */
+    /** Sheet 鍚嶇О */
     private String sheetName;
 
-    /** 导出数据集合 */
+    /** 瀵煎嚭鏁版嵁闆嗗悎 */
     private List<T> list;
 
-    /** 数据对应的实体 Class */
+    /** 鏁版嵁瀵瑰簲鐨勫疄浣?Class */
     private Class<T> clazz;
 
-    /** Sheet 顶部大标题（可为空） */
+    /** Sheet 椤堕儴澶ф爣棰橈紙鍙负绌猴級 */
     private String title;
 
     public ExcelSheet(String sheetName, List<T> list, Class<T> clazz)
@@ -83,3 +83,4 @@ public class ExcelSheet<T>
         this.title = title;
     }
 }
+

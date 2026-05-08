@@ -25,9 +25,9 @@ import com.songshanhu.admin.system.service.ISysConfigService;
 import com.songshanhu.admin.system.service.ISysMenuService;
 
 /**
- * 登录验证
+ * 鐧诲綍楠岃瘉
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @RestController
 public class SysLoginController
@@ -48,16 +48,16 @@ public class SysLoginController
     private ISysConfigService configService;
 
     /**
-     * 登录方法
+     * 鐧诲綍鏂规硶
      * 
-     * @param loginBody 登录信息
-     * @return 结果
+     * @param loginBody 鐧诲綍淇℃伅
+     * @return 缁撴灉
      */
     @PostMapping("/login")
     public AjaxResult login(@RequestBody LoginBody loginBody)
     {
         AjaxResult ajax = AjaxResult.success();
-        // 生成令牌
+        // 鐢熸垚浠ょ墝
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
                 loginBody.getUuid());
         ajax.put(Constants.TOKEN, token);
@@ -65,18 +65,18 @@ public class SysLoginController
     }
 
     /**
-     * 获取用户信息
+     * 鑾峰彇鐢ㄦ埛淇℃伅
      * 
-     * @return 用户信息
+     * @return 鐢ㄦ埛淇℃伅
      */
     @GetMapping("getInfo")
     public AjaxResult getInfo()
     {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
-        // 角色集合
+        // 瑙掕壊闆嗗悎
         Set<String> roles = permissionService.getRolePermission(user);
-        // 权限集合
+        // 鏉冮檺闆嗗悎
         Set<String> permissions = permissionService.getMenuPermission(user);
         if (!loginUser.getPermissions().equals(permissions))
         {
@@ -94,9 +94,9 @@ public class SysLoginController
     }
 
     /**
-     * 获取路由信息
+     * 鑾峰彇璺敱淇℃伅
      * 
-     * @return 路由信息
+     * @return 璺敱淇℃伅
      */
     @GetMapping("getRouters")
     public AjaxResult getRouters()
@@ -106,20 +106,20 @@ public class SysLoginController
         return AjaxResult.success(menuService.buildMenus(menus));
     }
 
-    // 获取用户密码自定义配置规则
+    // 鑾峰彇鐢ㄦ埛瀵嗙爜鑷畾涔夐厤缃鍒?
     public String getSysAccountChrtype()
     {
         return Convert.toStr(configService.selectConfigByKey("sys.account.chrtype"), "0");
     }
 
-    // 检查初始密码是否提醒修改
+    // 妫€鏌ュ垵濮嬪瘑鐮佹槸鍚︽彁閱掍慨鏀?
     public boolean initPasswordIsModify(Date pwdUpdateDate)
     {
         Integer initPasswordModify = Convert.toInt(configService.selectConfigByKey("sys.account.initPasswordModify"));
         return initPasswordModify != null && initPasswordModify == 1 && pwdUpdateDate == null;
     }
 
-    // 检查密码是否过期
+    // 妫€鏌ュ瘑鐮佹槸鍚﹁繃鏈?
     public boolean passwordIsExpiration(Date pwdUpdateDate)
     {
         Integer passwordValidateDays = Convert.toInt(configService.selectConfigByKey("sys.account.passwordValidateDays"));
@@ -127,7 +127,7 @@ public class SysLoginController
         {
             if (StringUtils.isNull(pwdUpdateDate))
             {
-                // 如果从未修改过初始密码，直接提醒过期
+                // 濡傛灉浠庢湭淇敼杩囧垵濮嬪瘑鐮侊紝鐩存帴鎻愰啋杩囨湡
                 return true;
             }
             Date nowDate = DateUtils.getNowDate();
@@ -136,3 +136,4 @@ public class SysLoginController
         return false;
     }
 }
+

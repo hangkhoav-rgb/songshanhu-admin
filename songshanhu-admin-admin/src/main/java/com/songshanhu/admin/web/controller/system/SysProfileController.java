@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.songshanhu.admin.common.annotation.Log;
-import com.songshanhu.admin.common.config.RuoYiConfig;
+import com.songshanhu.admin.common.config.SongshanhuAdminConfig;
 import com.songshanhu.admin.common.core.controller.BaseController;
 import com.songshanhu.admin.common.core.domain.AjaxResult;
 import com.songshanhu.admin.common.core.domain.entity.SysUser;
@@ -27,9 +27,9 @@ import com.songshanhu.admin.framework.web.service.TokenService;
 import com.songshanhu.admin.system.service.ISysUserService;
 
 /**
- * 个人信息 业务处理
+ * 涓汉淇℃伅 涓氬姟澶勭悊
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @RestController
 @RequestMapping("/system/user/profile")
@@ -42,7 +42,7 @@ public class SysProfileController extends BaseController
     private TokenService tokenService;
 
     /**
-     * 个人信息
+     * 涓汉淇℃伅
      */
     @GetMapping
     public AjaxResult profile()
@@ -56,9 +56,9 @@ public class SysProfileController extends BaseController
     }
 
     /**
-     * 修改用户
+     * 淇敼鐢ㄦ埛
      */
-    @Log(title = "个人信息", businessType = BusinessType.UPDATE)
+    @Log(title = "涓汉淇℃伅", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult updateProfile(@RequestBody SysUser user)
     {
@@ -70,15 +70,15 @@ public class SysProfileController extends BaseController
         currentUser.setSex(user.getSex());
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(currentUser))
         {
-            return error("修改用户'" + loginUser.getUsername() + "'失败，手机号码已存在");
+            return error("淇敼鐢ㄦ埛'" + loginUser.getUsername() + "'澶辫触锛屾墜鏈哄彿鐮佸凡瀛樺湪");
         }
         if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(currentUser))
         {
-            return error("修改用户'" + loginUser.getUsername() + "'失败，邮箱账号已存在");
+            return error("淇敼鐢ㄦ埛'" + loginUser.getUsername() + "'澶辫触锛岄偖绠辫处鍙峰凡瀛樺湪");
         }
         if (userService.updateUserProfile(currentUser) > 0)
         {
-            // 更新缓存用户信息
+            // 鏇存柊缂撳瓨鐢ㄦ埛淇℃伅
             tokenService.setLoginUser(loginUser);
             return success();
         }
@@ -86,9 +86,9 @@ public class SysProfileController extends BaseController
     }
 
     /**
-     * 重置密码
+     * 閲嶇疆瀵嗙爜
      */
-    @Log(title = "个人信息", businessType = BusinessType.UPDATE)
+    @Log(title = "涓汉淇℃伅", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
     public AjaxResult updatePwd(@RequestBody Map<String, String> params)
     {
@@ -100,7 +100,7 @@ public class SysProfileController extends BaseController
         String password = user.getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password))
         {
-            return error("修改密码失败，旧密码错误");
+            return error("淇敼瀵嗙爜澶辫触锛屾棫瀵嗙爜閿欒");
         }
         if (SecurityUtils.matchesPassword(newPassword, password))
         {
@@ -109,7 +109,7 @@ public class SysProfileController extends BaseController
         newPassword = SecurityUtils.encryptPassword(newPassword);
         if (userService.resetUserPwd(userId, newPassword) > 0)
         {
-            // 更新缓存用户密码&密码最后更新时间
+            // 鏇存柊缂撳瓨鐢ㄦ埛瀵嗙爜&瀵嗙爜鏈€鍚庢洿鏂版椂闂?
             loginUser.getUser().setPwdUpdateDate(DateUtils.getNowDate());
             loginUser.getUser().setPassword(newPassword);
             tokenService.setLoginUser(loginUser);
@@ -119,26 +119,26 @@ public class SysProfileController extends BaseController
     }
 
     /**
-     * 头像上传
+     * 澶村儚涓婁紶
      */
-    @Log(title = "用户头像", businessType = BusinessType.UPDATE)
+    @Log(title = "鐢ㄦ埛澶村儚", businessType = BusinessType.UPDATE)
     @PostMapping("/avatar")
     public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception
     {
         if (!file.isEmpty())
         {
             LoginUser loginUser = getLoginUser();
-            String avatar = FileUploadUtils.upload(RuoYiConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION, true);
+            String avatar = FileUploadUtils.upload(SongshanhuAdminConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION, true);
             if (userService.updateUserAvatar(loginUser.getUserId(), avatar))
             {
                 String oldAvatar = loginUser.getUser().getAvatar();
                 if (StringUtils.isNotEmpty(oldAvatar))
                 {
-                    FileUtils.deleteFile(RuoYiConfig.getProfile() + FileUtils.stripPrefix(oldAvatar));
+                    FileUtils.deleteFile(SongshanhuAdminConfig.getProfile() + FileUtils.stripPrefix(oldAvatar));
                 }
                 AjaxResult ajax = AjaxResult.success();
                 ajax.put("imgUrl", avatar);
-                // 更新缓存用户头像
+                // 鏇存柊缂撳瓨鐢ㄦ埛澶村儚
                 loginUser.getUser().setAvatar(avatar);
                 tokenService.setLoginUser(loginUser);
                 return ajax;
@@ -147,3 +147,4 @@ public class SysProfileController extends BaseController
         return error("上传图片异常，请联系管理员");
     }
 }
+

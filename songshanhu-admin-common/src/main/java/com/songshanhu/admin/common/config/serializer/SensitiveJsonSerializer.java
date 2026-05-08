@@ -14,9 +14,9 @@ import com.songshanhu.admin.common.enums.DesensitizedType;
 import com.songshanhu.admin.common.utils.SecurityUtils;
 
 /**
- * 数据脱敏序列化过滤
+ * 鏁版嵁鑴辨晱搴忓垪鍖栬繃婊?
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public class SensitiveJsonSerializer extends StdSerializer<String>
 {
@@ -59,14 +59,14 @@ public class SensitiveJsonSerializer extends StdSerializer<String>
     }
 
     /**
-     * 是否需要脱敏处理
+     * 鏄惁闇€瑕佽劚鏁忓鐞?
      */
     private boolean desensitization()
     {
         try
         {
             LoginUser securityUser = SecurityUtils.getLoginUser();
-            // 管理员不脱敏
+            // 绠＄悊鍛樹笉鑴辨晱
             return !securityUser.getUser().isAdmin();
         }
         catch (Exception e)
@@ -75,3 +75,4 @@ public class SensitiveJsonSerializer extends StdSerializer<String>
         }
     }
 }
+

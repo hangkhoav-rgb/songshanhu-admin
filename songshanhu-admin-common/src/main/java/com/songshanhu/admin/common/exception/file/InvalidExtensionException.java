@@ -3,9 +3,9 @@ package com.songshanhu.admin.common.exception.file;
 import java.util.Arrays;
 
 /**
- * 文件上传无效扩展名异常类
+ * 鏂囦欢涓婁紶鏃犳晥鎵╁睍鍚嶅紓甯哥被
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class InvalidExtensionException extends FileUploadException
 {
@@ -78,3 +78,4 @@ public class InvalidExtensionException extends FileUploadException
         }
     }
 }
+

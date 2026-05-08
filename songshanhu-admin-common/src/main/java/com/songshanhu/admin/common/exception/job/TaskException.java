@@ -1,9 +1,9 @@
 package com.songshanhu.admin.common.exception.job;
 
 /**
- * 计划策略异常
+ * 璁″垝绛栫暐寮傚父
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class TaskException extends Exception
 {

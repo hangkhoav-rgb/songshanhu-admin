@@ -4,57 +4,58 @@ import java.util.List;
 import com.songshanhu.admin.generator.domain.GenTableColumn;
 
 /**
- * 业务字段 数据层
+ * 涓氬姟瀛楁 鏁版嵁灞?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public interface GenTableColumnMapper
 {
     /**
-     * 根据表名称查询列信息
+     * 鏍规嵁琛ㄥ悕绉版煡璇㈠垪淇℃伅
      * 
-     * @param tableName 表名称
-     * @return 列信息
+     * @param tableName 琛ㄥ悕绉?
+     * @return 鍒椾俊鎭?
      */
     public List<GenTableColumn> selectDbTableColumnsByName(String tableName);
 
     /**
-     * 查询业务字段列表
+     * 鏌ヨ涓氬姟瀛楁鍒楄〃
      * 
-     * @param tableId 业务字段编号
-     * @return 业务字段集合
+     * @param tableId 涓氬姟瀛楁缂栧彿
+     * @return 涓氬姟瀛楁闆嗗悎
      */
     public List<GenTableColumn> selectGenTableColumnListByTableId(Long tableId);
 
     /**
-     * 新增业务字段
+     * 鏂板涓氬姟瀛楁
      * 
-     * @param genTableColumn 业务字段信息
-     * @return 结果
+     * @param genTableColumn 涓氬姟瀛楁淇℃伅
+     * @return 缁撴灉
      */
     public int insertGenTableColumn(GenTableColumn genTableColumn);
 
     /**
-     * 修改业务字段
+     * 淇敼涓氬姟瀛楁
      * 
-     * @param genTableColumn 业务字段信息
-     * @return 结果
+     * @param genTableColumn 涓氬姟瀛楁淇℃伅
+     * @return 缁撴灉
      */
     public int updateGenTableColumn(GenTableColumn genTableColumn);
 
     /**
-     * 删除业务字段
+     * 鍒犻櫎涓氬姟瀛楁
      * 
-     * @param genTableColumns 列数据
-     * @return 结果
+     * @param genTableColumns 鍒楁暟鎹?
+     * @return 缁撴灉
      */
     public int deleteGenTableColumns(List<GenTableColumn> genTableColumns);
 
     /**
-     * 批量删除业务字段
+     * 鎵归噺鍒犻櫎涓氬姟瀛楁
      * 
-     * @param ids 需要删除的数据ID
-     * @return 结果
+     * @param ids 闇€瑕佸垹闄ょ殑鏁版嵁ID
+     * @return 缁撴灉
      */
     public int deleteGenTableColumnByIds(Long[] ids);
 }
+

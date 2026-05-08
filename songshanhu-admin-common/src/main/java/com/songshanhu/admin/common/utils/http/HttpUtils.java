@@ -24,19 +24,19 @@ import com.songshanhu.admin.common.utils.StringUtils;
 import org.springframework.http.MediaType;
 
 /**
- * 通用http发送方法
+ * 閫氱敤http鍙戦€佹柟娉?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class HttpUtils
 {
     private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
 
     /**
-     * 向指定 URL 发送GET方法的请求
+     * 鍚戞寚瀹?URL 鍙戦€丟ET鏂规硶鐨勮姹?
      *
-     * @param url 发送请求的 URL
-     * @return 所代表远程资源的响应结果
+     * @param url 鍙戦€佽姹傜殑 URL
+     * @return 鎵€浠ｈ〃杩滅▼璧勬簮鐨勫搷搴旂粨鏋?
      */
     public static String sendGet(String url)
     {
@@ -44,11 +44,11 @@ public class HttpUtils
     }
 
     /**
-     * 向指定 URL 发送GET方法的请求
+     * 鍚戞寚瀹?URL 鍙戦€丟ET鏂规硶鐨勮姹?
      *
-     * @param url 发送请求的 URL
-     * @param param 请求参数，请求参数应该是 name1=value1&name2=value2 的形式。
-     * @return 所代表远程资源的响应结果
+     * @param url 鍙戦€佽姹傜殑 URL
+     * @param param 璇锋眰鍙傛暟锛岃姹傚弬鏁板簲璇ユ槸 name1=value1&name2=value2 鐨勫舰寮忋€?
+     * @return 鎵€浠ｈ〃杩滅▼璧勬簮鐨勫搷搴旂粨鏋?
      */
     public static String sendGet(String url, String param)
     {
@@ -56,12 +56,12 @@ public class HttpUtils
     }
 
     /**
-     * 向指定 URL 发送GET方法的请求
+     * 鍚戞寚瀹?URL 鍙戦€丟ET鏂规硶鐨勮姹?
      *
-     * @param url 发送请求的 URL
-     * @param param 请求参数，请求参数应该是 name1=value1&name2=value2 的形式。
-     * @param contentType 编码类型
-     * @return 所代表远程资源的响应结果
+     * @param url 鍙戦€佽姹傜殑 URL
+     * @param param 璇锋眰鍙傛暟锛岃姹傚弬鏁板簲璇ユ槸 name1=value1&name2=value2 鐨勫舰寮忋€?
+     * @param contentType 缂栫爜绫诲瀷
+     * @return 鎵€浠ｈ〃杩滅▼璧勬簮鐨勫搷搴旂粨鏋?
      */
     public static String sendGet(String url, String param, String contentType)
     {
@@ -87,19 +87,19 @@ public class HttpUtils
         }
         catch (ConnectException e)
         {
-            log.error("调用HttpUtils.sendGet ConnectException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendGet ConnectException, url=" + url + ",param=" + param, e);
         }
         catch (SocketTimeoutException e)
         {
-            log.error("调用HttpUtils.sendGet SocketTimeoutException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendGet SocketTimeoutException, url=" + url + ",param=" + param, e);
         }
         catch (IOException e)
         {
-            log.error("调用HttpUtils.sendGet IOException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendGet IOException, url=" + url + ",param=" + param, e);
         }
         catch (Exception e)
         {
-            log.error("调用HttpsUtil.sendGet Exception, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpsUtil.sendGet Exception, url=" + url + ",param=" + param, e);
         }
         finally
         {
@@ -112,18 +112,18 @@ public class HttpUtils
             }
             catch (Exception ex)
             {
-                log.error("调用in.close Exception, url=" + url + ",param=" + param, ex);
+                log.error("璋冪敤in.close Exception, url=" + url + ",param=" + param, ex);
             }
         }
         return result.toString();
     }
 
     /**
-     * 向指定 URL 发送POST方法的请求
+     * 鍚戞寚瀹?URL 鍙戦€丳OST鏂规硶鐨勮姹?
      *
-     * @param url 发送请求的 URL
-     * @param param 请求参数，请求参数应该是 name1=value1&name2=value2 的形式。
-     * @return 所代表远程资源的响应结果
+     * @param url 鍙戦€佽姹傜殑 URL
+     * @param param 璇锋眰鍙傛暟锛岃姹傚弬鏁板簲璇ユ槸 name1=value1&name2=value2 鐨勫舰寮忋€?
+     * @return 鎵€浠ｈ〃杩滅▼璧勬簮鐨勫搷搴旂粨鏋?
      */
     public static String sendPost(String url, String param)
     {
@@ -131,12 +131,12 @@ public class HttpUtils
     }
 
     /**
-     * 向指定 URL 发送POST方法的请求
+     * 鍚戞寚瀹?URL 鍙戦€丳OST鏂规硶鐨勮姹?
      * 
-     * @param url 发送请求的 URL
-     * @param param 请求参数
-     * @param contentType 内容类型
-     * @return 所代表远程资源的响应结果
+     * @param url 鍙戦€佽姹傜殑 URL
+     * @param param 璇锋眰鍙傛暟
+     * @param contentType 鍐呭绫诲瀷
+     * @return 鎵€浠ｈ〃杩滅▼璧勬簮鐨勫搷搴旂粨鏋?
      */
     public static String sendPost(String url, String param, String contentType)
     {
@@ -168,19 +168,19 @@ public class HttpUtils
         }
         catch (ConnectException e)
         {
-            log.error("调用HttpUtils.sendPost ConnectException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendPost ConnectException, url=" + url + ",param=" + param, e);
         }
         catch (SocketTimeoutException e)
         {
-            log.error("调用HttpUtils.sendPost SocketTimeoutException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendPost SocketTimeoutException, url=" + url + ",param=" + param, e);
         }
         catch (IOException e)
         {
-            log.error("调用HttpUtils.sendPost IOException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendPost IOException, url=" + url + ",param=" + param, e);
         }
         catch (Exception e)
         {
-            log.error("调用HttpsUtil.sendPost Exception, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpsUtil.sendPost Exception, url=" + url + ",param=" + param, e);
         }
         finally
         {
@@ -197,7 +197,7 @@ public class HttpUtils
             }
             catch (IOException ex)
             {
-                log.error("调用in.close Exception, url=" + url + ",param=" + param, ex);
+                log.error("璋冪敤in.close Exception, url=" + url + ",param=" + param, ex);
             }
         }
         return result.toString();
@@ -246,19 +246,19 @@ public class HttpUtils
         }
         catch (ConnectException e)
         {
-            log.error("调用HttpUtils.sendSSLPost ConnectException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendSSLPost ConnectException, url=" + url + ",param=" + param, e);
         }
         catch (SocketTimeoutException e)
         {
-            log.error("调用HttpUtils.sendSSLPost SocketTimeoutException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendSSLPost SocketTimeoutException, url=" + url + ",param=" + param, e);
         }
         catch (IOException e)
         {
-            log.error("调用HttpUtils.sendSSLPost IOException, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpUtils.sendSSLPost IOException, url=" + url + ",param=" + param, e);
         }
         catch (Exception e)
         {
-            log.error("调用HttpsUtil.sendSSLPost Exception, url=" + url + ",param=" + param, e);
+            log.error("璋冪敤HttpsUtil.sendSSLPost Exception, url=" + url + ",param=" + param, e);
         }
         return result.toString();
     }

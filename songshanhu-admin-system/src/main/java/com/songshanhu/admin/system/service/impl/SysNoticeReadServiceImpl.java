@@ -10,9 +10,9 @@ import com.songshanhu.admin.system.mapper.SysNoticeReadMapper;
 import com.songshanhu.admin.system.service.ISysNoticeReadService;
 
 /**
- * 公告已读记录 服务层实现
+ * 鍏憡宸茶璁板綍 鏈嶅姟灞傚疄鐜?
  *
- * @author ruoyi
+ * @author songshanhu
  */
 @Service
 public class SysNoticeReadServiceImpl implements ISysNoticeReadService
@@ -21,7 +21,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     private SysNoticeReadMapper noticeReadMapper;
 
     /**
-     * 标记已读
+     * 鏍囪宸茶
      */
     @Override
     public void markRead(Long noticeId, Long userId)
@@ -33,7 +33,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     }
 
     /**
-     * 查询某用户未读公告数量
+     * 鏌ヨ鏌愮敤鎴锋湭璇诲叕鍛婃暟閲?
      */
     @Override
     public int selectUnreadCount(Long userId)
@@ -42,7 +42,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     }
 
     /**
-     * 查询公告列表并标记当前用户已读状态
+     * 鏌ヨ鍏憡鍒楄〃骞舵爣璁板綋鍓嶇敤鎴峰凡璇荤姸鎬?
      */
     @Override
     public List<SysNotice> selectNoticeListWithReadStatus(Long userId, int limit)
@@ -51,7 +51,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     }
 
     /**
-     * 批量标记已读
+     * 鎵归噺鏍囪宸茶
      */
     @Override
     public void markReadBatch(Long userId, Long[] noticeIds)
@@ -64,7 +64,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     }
 
     /**
-     * 查询已阅读某公告的用户列表
+     * 鏌ヨ宸查槄璇绘煇鍏憡鐨勭敤鎴峰垪琛?
      */
     @Override
     public List<Map<String, Object>> selectReadUsersByNoticeId(Long noticeId, String searchValue)
@@ -73,7 +73,7 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     }
 
     /**
-     * 删除公告时清理对应已读记录
+     * 鍒犻櫎鍏憡鏃舵竻鐞嗗搴斿凡璇昏褰?
      */
     @Override
     public void deleteByNoticeIds(Long[] noticeIds)
@@ -81,3 +81,4 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
         noticeReadMapper.deleteByNoticeIds(noticeIds);
     }
 }
+

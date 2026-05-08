@@ -9,46 +9,46 @@ import com.songshanhu.admin.common.core.domain.BaseEntity;
 
 /**
  * 定时任务调度日志表 sys_job_log
- * 
- * @author ruoyi
+ *
+ * @author songshanhu
  */
 public class SysJobLog extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** ID */
-    @Excel(name = "日志序号")
+    @Excel(name = "鏃ュ織搴忓彿")
     private Long jobLogId;
 
-    /** 任务名称 */
-    @Excel(name = "任务名称")
+    /** 浠诲姟鍚嶇О */
+    @Excel(name = "浠诲姟鍚嶇О")
     private String jobName;
 
-    /** 任务组名 */
-    @Excel(name = "任务组名")
+    /** 浠诲姟缁勫悕 */
+    @Excel(name = "浠诲姟缁勫悕")
     private String jobGroup;
 
     /** 调用目标字符串 */
     @Excel(name = "调用目标字符串")
     private String invokeTarget;
 
-    /** 日志信息 */
-    @Excel(name = "日志信息")
+    /** 鏃ュ織淇℃伅 */
+    @Excel(name = "鏃ュ織淇℃伅")
     private String jobMessage;
 
     /** 执行状态（0正常 1失败） */
     @Excel(name = "执行状态", readConverterExp = "0=正常,1=失败")
     private String status;
 
-    /** 异常信息 */
-    @Excel(name = "异常信息")
+    /** 寮傚父淇℃伅 */
+    @Excel(name = "寮傚父淇℃伅")
     private String exceptionInfo;
 
-    /** 开始时间 */
+    /** 寮€濮嬫椂闂?*/
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date startTime;
 
-    /** 结束时间 */
+    /** 缁撴潫鏃堕棿 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
 
@@ -156,3 +156,4 @@ public class SysJobLog extends BaseEntity
             .toString();
     }
 }
+

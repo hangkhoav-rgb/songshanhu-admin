@@ -1,17 +1,17 @@
 package com.songshanhu.admin.common.utils;
 
 /**
- * 脱敏工具类
+ * 鑴辨晱宸ュ叿绫?
  *
- * @author ruoyi
+ * @author songshanhu
  */
 public class DesensitizedUtil
 {
     /**
-     * 密码的全部字符都用*代替，比如：******
+     * 瀵嗙爜鐨勫叏閮ㄥ瓧绗﹂兘鐢?浠ｆ浛锛屾瘮濡傦細******
      *
-     * @param password 密码
-     * @return 脱敏后的密码
+     * @param password 瀵嗙爜
+     * @return 鑴辨晱鍚庣殑瀵嗙爜
      */
     public static String password(String password)
     {
@@ -23,10 +23,10 @@ public class DesensitizedUtil
     }
 
     /**
-     * 车牌中间用*代替，如果是错误的车牌，不处理
+     * 杞︾墝涓棿鐢?浠ｆ浛锛屽鏋滄槸閿欒鐨勮溅鐗岋紝涓嶅鐞?
      *
-     * @param carLicense 完整的车牌号
-     * @return 脱敏后的车牌
+     * @param carLicense 瀹屾暣鐨勮溅鐗屽彿
+     * @return 鑴辨晱鍚庣殑杞︾墝
      */
     public static String carLicense(String carLicense)
     {
@@ -34,16 +34,17 @@ public class DesensitizedUtil
         {
             return StringUtils.EMPTY;
         }
-        // 普通车牌
+        // 鏅€氳溅鐗?
         if (carLicense.length() == 7)
         {
             carLicense = StringUtils.hide(carLicense, 3, 6);
         }
         else if (carLicense.length() == 8)
         {
-            // 新能源车牌
+            // 鏂拌兘婧愯溅鐗?
             carLicense = StringUtils.hide(carLicense, 3, 7);
         }
         return carLicense;
     }
 }
+

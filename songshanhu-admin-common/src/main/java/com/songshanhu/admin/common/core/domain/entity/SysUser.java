@@ -16,57 +16,57 @@ import com.songshanhu.admin.common.utils.SecurityUtils;
 import com.songshanhu.admin.common.xss.Xss;
 
 /**
- * 用户对象 sys_user
+ * 鐢ㄦ埛瀵硅薄 sys_user
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class SysUser extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 用户ID */
-    @Excel(name = "用户序号", type = Type.EXPORT, cellType = ColumnType.NUMERIC, prompt = "用户编号")
+    /** 鐢ㄦ埛ID */
+    @Excel(name = "鐢ㄦ埛搴忓彿", type = Type.EXPORT, cellType = ColumnType.NUMERIC, prompt = "鐢ㄦ埛缂栧彿")
     private Long userId;
 
-    /** 部门ID */
-    @Excel(name = "部门编号", type = Type.IMPORT)
+    /** 閮ㄩ棬ID */
+    @Excel(name = "閮ㄩ棬缂栧彿", type = Type.IMPORT)
     private Long deptId;
 
-    /** 用户账号 */
-    @Excel(name = "登录名称")
+    /** 鐢ㄦ埛璐﹀彿 */
+    @Excel(name = "鐧诲綍鍚嶇О")
     private String userName;
 
-    /** 用户昵称 */
-    @Excel(name = "用户名称")
+    /** 鐢ㄦ埛鏄电О */
+    @Excel(name = "鐢ㄦ埛鍚嶇О")
     private String nickName;
 
-    /** 用户邮箱 */
-    @Excel(name = "用户邮箱")
+    /** 鐢ㄦ埛閭 */
+    @Excel(name = "鐢ㄦ埛閭")
     private String email;
 
-    /** 手机号码 */
-    @Excel(name = "手机号码", cellType = ColumnType.TEXT)
+    /** 鎵嬫満鍙风爜 */
+    @Excel(name = "鎵嬫満鍙风爜", cellType = ColumnType.TEXT)
     private String phonenumber;
 
     /** 用户性别 */
     @Excel(name = "用户性别", readConverterExp = "0=男,1=女,2=未知")
     private String sex;
 
-    /** 用户头像 */
+    /** 鐢ㄦ埛澶村儚 */
     private String avatar;
 
-    /** 密码 */
+    /** 瀵嗙爜 */
     private String password;
 
     /** 账号状态（0正常 1停用） */
     @Excel(name = "账号状态", readConverterExp = "0=正常,1=停用")
     private String status;
 
-    /** 删除标志（0代表存在 2代表删除） */
+    /** 鍒犻櫎鏍囧織锛?浠ｈ〃瀛樺湪 2浠ｈ〃鍒犻櫎锛?*/
     private String delFlag;
 
-    /** 最后登录IP */
-    @Excel(name = "最后登录IP", type = Type.EXPORT)
+    /** 鏈€鍚庣櫥褰旾P */
+    @Excel(name = "鏈€鍚庣櫥褰旾P", type = Type.EXPORT)
     private String loginIp;
 
     /** 最后登录时间 */
@@ -74,26 +74,26 @@ public class SysUser extends BaseEntity
     @Excel(name = "最后登录时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss", type = Type.EXPORT)
     private Date loginDate;
 
-    /** 密码最后更新时间 */
+    /** 瀵嗙爜鏈€鍚庢洿鏂版椂闂?*/
     private Date pwdUpdateDate;
 
-    /** 部门对象 */
+    /** 閮ㄩ棬瀵硅薄 */
     @Excels({
-        @Excel(name = "部门名称", targetAttr = "deptName", type = Type.EXPORT),
+        @Excel(name = "閮ㄩ棬鍚嶇О", targetAttr = "deptName", type = Type.EXPORT),
         @Excel(name = "部门负责人", targetAttr = "leader", type = Type.EXPORT)
     })
     private SysDept dept;
 
-    /** 角色对象 */
+    /** 瑙掕壊瀵硅薄 */
     private List<SysRole> roles;
 
-    /** 角色组 */
+    /** 瑙掕壊缁?*/
     private Long[] roleIds;
 
-    /** 岗位组 */
+    /** 宀椾綅缁?*/
     private Long[] postIds;
 
-    /** 角色ID */
+    /** 瑙掕壊ID */
     private Long roleId;
 
     public SysUser()
@@ -336,3 +336,4 @@ public class SysUser extends BaseEntity
             .toString();
     }
 }
+

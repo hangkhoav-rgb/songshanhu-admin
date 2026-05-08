@@ -10,29 +10,29 @@ import com.songshanhu.admin.common.xss.Xss;
 
 /**
  * 通知公告表 sys_notice
- * 
- * @author ruoyi
+ *
+ * @author songshanhu
  */
 public class SysNotice extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 公告ID */
+    /** 鍏憡ID */
     private Long noticeId;
 
-    /** 公告标题 */
+    /** 鍏憡鏍囬 */
     private String noticeTitle;
 
-    /** 公告类型（1通知 2公告） */
+    /** 鍏憡绫诲瀷锛?閫氱煡 2鍏憡锛?*/
     private String noticeType;
 
-    /** 公告内容 */
+    /** 鍏憡鍐呭 */
     private String noticeContent;
 
-    /** 公告状态（0正常 1关闭） */
+    /** 鍏憡鐘舵€侊紙0姝ｅ父 1鍏抽棴锛?*/
     private String status;
 
-    /** 是否已读 */
+    /** 鏄惁宸茶 */
     @JsonProperty("isRead")
     private boolean isRead;
 
@@ -53,7 +53,7 @@ public class SysNotice extends BaseEntity
 
     @Xss(message = "公告标题不能包含脚本字符")
     @NotBlank(message = "公告标题不能为空")
-    @Size(min = 0, max = 50, message = "公告标题不能超过50个字符")
+    @Size(min = 0, max = 50, message = "公告标题长度不能超过50个字符")
     public String getNoticeTitle()
     {
         return noticeTitle;
@@ -115,3 +115,4 @@ public class SysNotice extends BaseEntity
             .toString();
     }
 }
+

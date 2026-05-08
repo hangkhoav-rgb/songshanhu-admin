@@ -12,9 +12,9 @@ import org.springframework.http.MediaType;
 import com.songshanhu.admin.common.utils.StringUtils;
 
 /**
- * Repeatable 过滤器
+ * Repeatable 杩囨护鍣?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 public class RepeatableFilter implements Filter
 {
@@ -50,3 +50,4 @@ public class RepeatableFilter implements Filter
 
     }
 }
+

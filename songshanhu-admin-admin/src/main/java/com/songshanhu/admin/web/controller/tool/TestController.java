@@ -20,11 +20,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
- * swagger 用户测试方法
+ * swagger 鐢ㄦ埛娴嬭瘯鏂规硶
  *
- * @author ruoyi
+ * @author songshanhu
  */
-@Tag(name = "用户信息管理")
+@Tag(name = "鐢ㄦ埛淇℃伅绠＄悊")
 @RestController
 @RequestMapping("/test/user")
 public class TestController extends BaseController
@@ -35,7 +35,7 @@ public class TestController extends BaseController
         users.put(2, new UserEntity(2, "ry", "admin123", "15666666666"));
     }
     
-    @Operation(summary = "获取用户列表")
+    @Operation(summary = "鑾峰彇鐢ㄦ埛鍒楄〃")
     @GetMapping("/list")
     public R<List<UserEntity>> userList()
     {
@@ -43,7 +43,7 @@ public class TestController extends BaseController
         return R.ok(userList);
     }
     
-    @Operation(summary = "获取用户详细")
+    @Operation(summary = "鑾峰彇鐢ㄦ埛璇︾粏")
     @GetMapping("/{userId}")
     public R<UserEntity> getUser(@PathVariable(name = "userId")
     Integer userId)
@@ -58,26 +58,26 @@ public class TestController extends BaseController
         }
     }
     
-    @Operation(summary = "新增用户")
+    @Operation(summary = "鏂板鐢ㄦ埛")
     @PostMapping("/save")
     public R<String> save(UserEntity user)
     {
         if (StringUtils.isNull(user) || StringUtils.isNull(user.getUserId()))
         {
-            return R.fail("用户ID不能为空");
+            return R.fail("鐢ㄦ埛ID涓嶈兘涓虹┖");
         }
         users.put(user.getUserId(), user);
         return R.ok();
     }
     
-    @Operation(summary = "更新用户")
+    @Operation(summary = "鏇存柊鐢ㄦ埛")
     @PutMapping("/update")
     public R<String> update(@RequestBody
     UserEntity user)
     {
         if (StringUtils.isNull(user) || StringUtils.isNull(user.getUserId()))
         {
-            return R.fail("用户ID不能为空");
+            return R.fail("鐢ㄦ埛ID涓嶈兘涓虹┖");
         }
         if (users.isEmpty() || !users.containsKey(user.getUserId()))
         {
@@ -88,7 +88,7 @@ public class TestController extends BaseController
         return R.ok();
     }
     
-    @Operation(summary = "删除用户信息")
+    @Operation(summary = "鍒犻櫎鐢ㄦ埛淇℃伅")
     @DeleteMapping("/{userId}")
     public R<String> delete(@PathVariable(name = "userId")
     Integer userId)
@@ -105,19 +105,19 @@ public class TestController extends BaseController
     }
 }
 
-@Schema(description = "用户实体")
+@Schema(description = "鐢ㄦ埛瀹炰綋")
 class UserEntity
 {
-    @Schema(title = "用户ID")
+    @Schema(title = "鐢ㄦ埛ID")
     private Integer userId;
     
-    @Schema(title = "用户名称")
+    @Schema(title = "鐢ㄦ埛鍚嶇О")
     private String username;
     
-    @Schema(title = "用户密码")
+    @Schema(title = "鐢ㄦ埛瀵嗙爜")
     private String password;
     
-    @Schema(title = "用户手机")
+    @Schema(title = "鐢ㄦ埛鎵嬫満")
     private String mobile;
     
     public UserEntity()
@@ -173,3 +173,4 @@ class UserEntity
         this.mobile = mobile;
     }
 }
+

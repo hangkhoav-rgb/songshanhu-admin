@@ -3,7 +3,7 @@ package com.songshanhu.admin.web.core.config;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.songshanhu.admin.common.config.RuoYiConfig;
+import com.songshanhu.admin.common.config.SongshanhuAdminConfig;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -12,25 +12,25 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 
 /**
- * Swagger2的接口配置
+ * Swagger2鐨勬帴鍙ｉ厤缃?
  * 
- * @author ruoyi
+ * @author songshanhu
  */
 @Configuration
 public class SwaggerConfig
 {
-    /** 系统基础配置 */
+    /** 绯荤粺鍩虹閰嶇疆 */
     @Autowired
-    private RuoYiConfig ruoyiConfig;
+    private SongshanhuAdminConfig adminConfig;
     
     /**
-     * 自定义的 OpenAPI 对象
+     * 鑷畾涔夌殑 OpenAPI 瀵硅薄
      */
     @Bean
     public OpenAPI customOpenApi()
     {
         return new OpenAPI().components(new Components()
-            // 设置认证的请求头
+            // 璁剧疆璁よ瘉鐨勮姹傚ご
             .addSecuritySchemes("apikey", securityScheme()))
             .addSecurityItem(new SecurityRequirement().addList("apikey"))
             .info(getApiInfo());
@@ -47,18 +47,19 @@ public class SwaggerConfig
     }
     
     /**
-     * 添加摘要信息
+     * 娣诲姞鎽樿淇℃伅
      */
     public Info getApiInfo()
     {
         return new Info()
-            // 设置标题
-            .title("标题：若依管理系统_接口文档")
-            // 描述
-            .description("描述：用于管理集团旗下公司的人员信息,具体包括XXX,XXX模块...")
-            // 作者信息
-            .contact(new Contact().name(ruoyiConfig.getName()))
-            // 版本
-            .version("版本号:" + ruoyiConfig.getVersion());
+            // 璁剧疆鏍囬
+            .title("鏍囬锛氭澗灞辨箹鍗氬绠＄悊绯荤粺_鎺ュ彛鏂囨。")
+            // 鎻忚堪
+            .description("鎻忚堪锛氭澗灞辨箹鍗氬绠＄悊绯荤粺鍚庡彴鎺ュ彛鏂囨。")
+            // 浣滆€呬俊鎭?
+            .contact(new Contact().name(adminConfig.getName()))
+            // 鐗堟湰
+            .version("鐗堟湰鍙?" + adminConfig.getVersion());
     }
 }
+
